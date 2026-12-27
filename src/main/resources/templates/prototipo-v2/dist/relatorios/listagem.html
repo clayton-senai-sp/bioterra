@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <!-- CONFIGURAÇÃO: página única para preparar, conferir e exportar o relatório por contrato. -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Geração de relatório de serviços prestados por contrato em PDF, DOCX e XLSX.">
+  <title>Relatório de serviços prestados | Spring</title>
+  <link rel="icon" href="../assets/logoso.png">
+  <link rel="stylesheet" href="../assets/vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="../assets/theme.css">
+  <link rel="stylesheet" href="../assets/backgrounds.css">
+</head>
+<body>
+<a href="#conteudo" class="skip">Pular para o conteúdo</a>
+
+<!-- MENU: fotos e anexos continuam relacionados ao relatório, mas não são cadastros separados na navegação. -->
+<aside class="sidebar">
+  <nav aria-label="Menu principal">
+    <a class="navitem" href="../index.html"><span class="navsymbol">⌂</span>Visão geral</a>
+    <a class="navitem" href="../campo.html"><span class="navsymbol">☀</span>Meu trabalho</a>
+    <div class="eyebrow">Operação</div>
+    <a class="navitem" href="../ordens-servico/listagem.html"><span class="navsymbol">▤</span>Ordens de serviço</a>
+    <div class="eyebrow">Documentação</div>
+    <a class="navitem active" href="listagem.html"><span class="navsymbol">▥</span>Relatório de serviços prestados</a>
+    <div class="eyebrow">Cadastros</div>
+    <a class="navitem" href="../empreendimentos/listagem.html"><span class="navsymbol">▥</span>Empreendimentos</a>
+    <a class="navitem" href="../contratos/listagem.html"><span class="navsymbol">▤</span>Contratos</a>
+    <a class="navitem" href="../locais/listagem.html"><span class="navsymbol">⌖</span>Locais de trabalho</a>
+    <a class="navitem" href="../atividades/listagem.html"><span class="navsymbol">♧</span>Atividades</a>
+    <div class="eyebrow">Pessoas e acesso</div>
+    <a class="navitem" href="../usuarios/listagem.html"><span class="navsymbol">♙</span>Usuários</a>
+  </nav>
+  <div class="sidefoot">Cuidar de cada detalhe.<br><strong>Gunters Tech</strong> · SENAI</div>
+</aside>
+
+<div class="workspace">
+  <header class="topbar">
+    <details class="mobile-menu">
+      <summary>☰ Menu</summary>
+      <nav aria-label="Menu móvel">
+        <a class="navitem" href="../index.html">⌂ Visão geral</a>
+        <a class="navitem" href="../campo.html">☀ Meu trabalho</a>
+        <div class="eyebrow">Operação</div>
+        <a class="navitem" href="../ordens-servico/listagem.html">▤ Ordens de serviço</a>
+        <div class="eyebrow">Documentação</div>
+        <a class="navitem active" href="listagem.html">▥ Relatório de serviços prestados</a>
+      </nav>
+    </details>
+    <a class="mobile-logo" href="../index.html"><img src="../assets/logoso.png" alt="Spring"></a>
+    <p class="desktop-label">Documentação <span class="muted">/ Relatório de serviços prestados</span></p>
+    <div class="account"><span class="avatar" aria-hidden="true">HA</span><span class="role">Helena Alves<br>Gestora</span></div>
+  </header>
+
+  <main class="main reveal" id="conteudo">
+    <div class="pagehead report-pagehead">
+      <div>
+        <div class="eyebrow">Spring / Documentação contratual</div>
+        <h1 class="mt-2 mb-0">Relatório de serviços prestados</h1>
+        <p>Reúna os serviços comprovados no período e exporte o documento do contrato.</p>
+      </div>
+      <span class="report-required">Contrato obrigatório</span>
+    </div>
+
+    <div class="report-builder">
+      <section class="panel report-settings" aria-labelledby="configurar-relatorio">
+        <div class="panel-head"><div><span class="eyebrow muted">Etapa 1</span><h2 class="mt-2 mb-1" id="configurar-relatorio">Configurar relatório</h2><p class="muted mb-0">Escolha o contrato e o período da prestação.</p></div></div>
+        <form method="dialog" id="report-form">
+          <div class="row g-3">
+            <div class="col-12"><label class="form-label" for="report-contract">Contrato *</label><select class="form-select" id="report-contract" required><option value="">Selecione um contrato</option><option value="horizonte" selected>CT-2026-012 · Unidade Horizonte</option><option value="ipe">CT-2026-011 · Unidade Ipê</option><option value="vale">CT-2026-010 · Unidade Vale</option></select><div class="form-text">O relatório nunca mistura serviços de contratos diferentes.</div></div>
+            <div class="col-12">
+              <fieldset class="date-range-card">
+                <legend>Período da consulta *</legend>
+                <p>Somente serviços executados entre as duas datas serão considerados.</p>
+                <div><label class="form-label" for="report-start">Data inicial *</label><input class="form-control" id="report-start" type="date" value="2026-09-01" required></div>
+                <span aria-hidden="true">até</span>
+                <div><label class="form-label" for="report-end">Data final *</label><input class="form-control" id="report-end" type="date" value="2026-09-30" required></div>
+                <small id="date-error" role="alert"></small>
+              </fieldset>
+            </div>
+            <div class="col-12"><label class="form-label" for="report-title">Título do documento *</label><input class="form-control" id="report-title" value="Relatório de Serviços Prestados" required></div>
+            <div class="col-12"><label class="form-label" for="report-scope">Objeto ou escopo contratual</label><textarea class="form-control" id="report-scope" rows="3">Conservação das áreas verdes, manutenção de canteiros e limpeza das áreas de circulação.</textarea></div>
+          </div>
+
+          <details class="report-filters" open>
+            <summary>Filtros dos serviços</summary>
+            <p>Use apenas os filtros necessários. “Todos” considera os registros vinculados ao contrato selecionado.</p>
+            <div class="row g-3">
+              <div class="col-md-6"><label class="form-label" for="filter-activity">Atividade</label><select class="form-select" id="filter-activity"><option>Todas as atividades</option><option>Manutenção de canteiros</option><option>Roçada de gramado</option><option>Poda de arbustos</option><option>Limpeza da área verde</option></select></div>
+              <div class="col-md-6"><label class="form-label" for="filter-location">Local operacional</label><select class="form-select" id="filter-location"><option>Todos os locais</option><option>Canteiro da entrada</option><option>Jardim lateral</option><option>Área geral</option></select></div>
+              <div class="col-md-6"><label class="form-label" for="filter-worker">Responsável pela execução</label><select class="form-select" id="filter-worker"><option>Todas as pessoas</option><option>Marina Costa</option><option>Camila Souza</option></select></div>
+              <div class="col-md-6"><label class="form-label" for="filter-service-status">Situação do serviço</label><select class="form-select" id="filter-service-status"><option>Concluídos e parciais</option><option>Somente concluídos</option><option>Somente parciais</option></select></div>
+              <div class="col-md-6"><label class="form-label" for="filter-evidence">Situação das evidências</label><select class="form-select" id="filter-evidence"><option>Somente fotos aprovadas</option><option>Serviços com fotos pendentes</option><option>Serviços sem fotos</option></select></div>
+              <div class="col-md-6"><label class="form-label" for="filter-order">Ordenação</label><select class="form-select" id="filter-order"><option>Data de execução — mais antiga primeiro</option><option>Data de execução — mais recente primeiro</option><option>Atividade em ordem alfabética</option><option>Local em ordem alfabética</option></select></div>
+              <div class="col-md-6"><label class="form-label" for="filter-group">Agrupar páginas por</label><select class="form-select" id="filter-group"><option>Atividade realizada</option><option>Local operacional</option><option>Ordem de serviço</option><option>Data de execução</option></select></div>
+              <div class="col-md-6"><label class="form-label" for="filter-photo-type">Fotos incluídas</label><select class="form-select" id="filter-photo-type"><option>Antes e depois</option><option>Somente antes</option><option>Somente depois</option><option>Antes, depois e gerais</option></select></div>
+            </div>
+          </details>
+
+          <fieldset class="report-options">
+            <legend>Conteúdo do relatório</legend>
+            <label><input type="checkbox" checked disabled> Capa com cliente, contrato e período consultado</label>
+            <label><input type="checkbox" checked> Resumo dos serviços e quantidades</label>
+            <label><input type="checkbox" checked> Fotos de antes e depois aprovadas</label>
+            <label><input type="checkbox" checked> Cronograma, croqui e anexos do contrato</label>
+            <label><input type="checkbox" checked> Responsável técnico e registro profissional</label>
+          </fieldset>
+
+          <button class="btn btn-primary w-100" id="build-report" type="button">↻ Atualizar prévia do relatório</button>
+        </form>
+      </section>
+
+      <aside class="panel report-output" aria-labelledby="exportar-relatorio">
+        <span class="eyebrow muted">Etapa 2</span><h2 class="mt-2" id="exportar-relatorio">Escolher formato</h2><p class="muted">Os formatos usam os mesmos dados validados do contrato.</p>
+        <button class="export-card export-pdf" type="button" data-export="PDF"><span class="format-icon">PDF</span><span><strong>Documento final</strong><small>Relatório visual, fotos e assinatura</small></span><b>↓</b></button>
+        <button class="export-card export-docx" type="button" data-export="DOCX"><span class="format-icon">DOCX</span><span><strong>Documento editável</strong><small>Texto, tabelas, fotos e anexos</small></span><b>↓</b></button>
+        <button class="export-card export-xlsx" type="button" data-export="XLSX"><span class="format-icon">XLSX</span><span><strong>Planilha analítica</strong><small>Serviços, locais, datas e quantidades</small></span><b>↓</b></button>
+        <div class="report-message" id="report-message" role="status" aria-live="polite">Escolha o contrato e confira a prévia antes de exportar.</div>
+        <p class="form-text">No sistema final, os arquivos serão produzidos pelo Spring Boot. Este protótipo não gera nem baixa documentos.</p>
+      </aside>
+    </div>
+
+    <!-- PRÉVIA: estrutura baseada nos relatórios fotográficos e cronogramas fornecidos pela Bioterra. -->
+    <section class="panel report-preview-panel" aria-labelledby="preview-title">
+      <div class="panel-head"><div><span class="eyebrow muted">Etapa 3</span><h2 class="mt-2 mb-1" id="preview-title">Prévia do conteúdo</h2><p class="muted mb-0">Somente serviços e fotos aprovados entram no documento.</p></div><span class="badge-soft">Versão de demonstração</span></div>
+
+      <article class="report-document" id="report-document">
+        <header class="report-cover">
+          <img src="../assets/logoso.png" alt="Spring">
+          <div><span id="preview-competence">Setembro 2026</span><h2 id="preview-title-text">Relatório de Serviços Prestados</h2><p>Empreendimento: <strong id="preview-enterprise">Unidade Horizonte</strong></p><p id="preview-scope">Conservação das áreas verdes, manutenção de canteiros e limpeza das áreas de circulação.</p></div>
+          <aside><span>Contrato</span><strong id="preview-contract">CT-2026-012</strong><span>Período</span><strong id="preview-period">01/09/2026 a 30/09/2026</strong></aside>
+        </header>
+
+        <div class="report-metrics"><div><strong id="metric-services">6</strong><span>serviços prestados</span></div><div><strong id="metric-photos">28</strong><span>fotos aprovadas</span></div><div><strong id="metric-locations">3</strong><span>locais atendidos</span></div><div><strong>100%</strong><span>evidências revisadas</span></div></div>
+        <div class="report-filter-summary" id="preview-filter-summary"><strong>Filtros aplicados:</strong> todas as atividades · todos os locais · concluídos e parciais · fotos aprovadas</div>
+
+        <section class="report-preview-section">
+          <div class="report-section-heading"><span>01</span><div><h3>Serviços executados</h3><p>Atividades organizadas por data e local.</p></div></div>
+          <div class="report-service-list" id="preview-services">
+            <div><span>11 set.</span><p><strong>Manutenção de canteiros</strong>Canteiro da entrada · 120 m² · Concluído</p><b>4 fotos</b></div>
+            <div><span>10 set.</span><p><strong>Roçada de gramado</strong>Jardim lateral · 300 m² · Concluído</p><b>4 fotos</b></div>
+            <div><span>08 set.</span><p><strong>Poda de arbustos</strong>Área geral · 24 unidades · Concluído</p><b>6 fotos</b></div>
+          </div>
+        </section>
+
+        <section class="report-preview-section">
+          <div class="report-section-heading"><span>02</span><div><h3>Registro fotográfico</h3><p>Comparação entre a situação inicial e o resultado do serviço.</p></div></div>
+          <div class="report-photo-comparison">
+            <div><span class="photo-label before-label">Antes</span><img src="../assets/paisagismo.webp" alt="Imagem ilustrativa da situação antes do serviço"><small>Manutenção de canteiros · Canteiro da entrada</small></div>
+            <div><span class="photo-label after-label">Depois</span><img src="../assets/paisagismo.webp" alt="Imagem ilustrativa do resultado depois do serviço"><small>Manutenção de canteiros · Canteiro da entrada</small></div>
+          </div>
+          <p class="preview-disclaimer">Imagens ilustrativas no protótipo. A versão final usará as evidências aprovadas registradas na ordem de serviço.</p>
+        </section>
+
+        <section class="report-preview-section report-attachments">
+          <div class="report-section-heading"><span>03</span><div><h3>Anexos do contrato</h3><p>Materiais técnicos selecionados para esta emissão.</p></div></div>
+          <div><span>▦</span><p><strong>Cronograma de atividades</strong>Planejamento mensal do contrato</p><em>Incluído</em></div>
+          <div><span>⌖</span><p><strong>Croqui das áreas atendidas</strong>Identificação dos locais operacionais</p><em>Incluído</em></div>
+        </section>
+
+        <footer class="report-signature"><div><span>Responsabilidade técnica de constatação</span><strong>Responsável técnico demonstrativo</strong><small>Paisagista · Registro profissional configurado no contrato</small></div><p>Documento gerado a partir dos serviços comprovados e aprovados.</p></footer>
+      </article>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head"><div><span class="eyebrow muted">Histórico por contrato</span><h2 class="mt-2 mb-0">Relatórios emitidos</h2></div></div>
+      <div class="table-wrap"><table class="table"><thead><tr><th>Versão</th><th>Contrato</th><th>Período consultado</th><th>Emissão</th><th>Formatos</th><th>Situação</th></tr></thead><tbody><tr><td>v2</td><td>CT-2026-012</td><td>01/08 a 31/08/2026</td><td>04/09/2026</td><td>PDF · DOCX · XLSX</td><td><span class="badge-soft">Emitido</span></td></tr><tr><td>v1</td><td>CT-2026-011</td><td>01/08 a 31/08/2026</td><td>03/09/2026</td><td>PDF · XLSX</td><td><span class="badge-soft">Emitido</span></td></tr></tbody></table></div>
+    </section>
+  </main>
+
+  <footer class="footer"><span>Spring · Ambiental e Paisagismo</span><span>Protótipo acadêmico · dados fictícios · nada é salvo</span></footer>
+</div>
+
+<nav class="bottom-nav" aria-label="Atalhos de campo"><a href="../campo.html"><span>⌂</span>Meu trabalho</a><a href="../ordens-servico/listagem.html"><span>▤</span>Ordens</a><a href="listagem.html"><span>▥</span>Relatório</a></nav>
+<script src="../assets/reports.js"></script>
+</body>
+</html>

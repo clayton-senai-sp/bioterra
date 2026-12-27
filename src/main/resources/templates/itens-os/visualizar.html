@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/fragments :: head('Consultar serviço realizado')}"></head>
+<body>
+<a href="#conteudo" class="skip">Pular para o conteúdo</a>
+<aside th:replace="~{fragments/fragments :: sidebar(${activePage})}"></aside>
+<div class="workspace">
+    <header th:replace="~{fragments/fragments :: topbar('Consultar serviço realizado', ${activePage})}"></header>
+    <main class="main reveal" id="conteudo">
+        <div class="pagehead"><div><div class="eyebrow muted">Bioterra / Gestão de serviços</div><h1 class="mt-2 mb-0">Consultar serviço realizado</h1></div><div><a class="btn btn-light" th:href="@{/ordens-servico/{id}(id=${item.ordemServico.id})}">← Voltar à ordem</a> <a class="btn btn-primary" th:if="${item.ordemServico.editavel}" th:href="@{/itens-os/{id}/registro(id=${item.id})}">Registrar fotos</a> <a class="btn btn-primary" th:if="${item.ordemServico.editavel and !ehOperador}" th:href="@{/itens-os/{id}/editar(id=${item.id})}">Alterar</a></div></div>
+        <div class="callout" th:if="${mensagem}" th:text="${mensagem}"></div><div class="callout" th:if="${mensagemErro}" th:text="${mensagemErro}"></div>
+        <section class="panel">
+            <span class="eyebrow muted" th:text="${'Item #' + item.id + ' · OS #' + item.ordemServico.id}"></span><h2 class="mt-2" th:text="${item.atividade.nome}"></h2><p th:text="${item.local.nome + ' · ' + item.ordemServico.contrato.empreendimento.nome}"></p><span class="badge-soft" th:text="${item.situacaoExecucao.descricao}"></span><hr>
+            <div class="row g-4">
+                <div class="col-md-4"><strong>Contrato</strong><p th:text="${item.ordemServico.contrato.numero}"></p></div>
+                <div class="col-md-4"><strong>Local de trabalho</strong><p th:text="${item.local.nome + ' · ' + item.local.codigo}"></p></div>
+                <div class="col-md-4"><strong>Quantidade realizada</strong><p th:text="${item.quantidade == null ? 'Não informada' : item.quantidade.toPlainString() + ' ' + item.unidade}"></p></div>
+                <div class="col-12"><strong>Descrição da execução</strong><p class="mt-2" style="white-space: pre-line" th:text="${item.descricao}"></p></div>
+            </div>
+        </section>
+        <section class="panel"><div class="panel-head"><div><span class="eyebrow muted">Evidências</span><h2 class="mt-2 mb-0">Fotos do serviço</h2></div><a class="btn btn-primary" th:if="${item.ordemServico.editavel}" th:href="@{/fotos/novo(itemId=${item.id})}">＋ Adicionar foto</a></div>
+            <div class="row g-4" th:unless="${#lists.isEmpty(fotos)}"><div class="col-md-6 col-xl-4" th:each="foto : ${fotos}"><a th:href="@{/fotos/{id}(id=${foto.id})}"><img class="img-fluid rounded" th:src="@{/fotos/{id}/arquivo(id=${foto.id})}" th:alt="${foto.legenda == null ? foto.tipo.descricao : foto.legenda}"></a><p class="mt-2 mb-0"><strong th:text="${foto.tipo.descricao}"></strong> · <span th:text="${foto.situacao.descricao}"></span></p><small class="muted" th:text="${foto.legenda == null ? 'Sem legenda' : foto.legenda}"></small></div></div>
+            <p class="muted mb-0" th:if="${#lists.isEmpty(fotos)}">Nenhuma foto registrada para este serviço.</p></section>
+    </main>
+    <footer th:replace="~{fragments/fragments :: footer}"></footer>
+</div>
+<nav th:replace="~{fragments/fragments :: bottomNav}"></nav>
+</body>
+</html>

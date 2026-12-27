@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Câmera — foto de antes | Spring</title>
+<link rel="icon" href="assets/logoso.png">
+<link rel="stylesheet" href="assets/vendor/bootstrap.min.css">
+<link rel="stylesheet" href="assets/theme.css?v=camera-2">
+</head>
+<body class="camera-body camera-before-page">
+<!-- SIMULAÇÃO VISUAL: esta tela representa a câmera e não captura nem armazena imagens. -->
+<main class="camera-screen" aria-labelledby="camera-titulo">
+  <header class="camera-header">
+    <a href="campo.html" aria-label="Fechar a câmera">×</a>
+    <div><span>FOTO DE ANTES</span><strong id="camera-titulo">Antes do serviço</strong></div>
+    <span class="camera-flash" aria-hidden="true">ϟ</span>
+  </header>
+  <section class="camera-view" aria-label="Visualização da câmera traseira">
+    <div class="camera-guide"><span></span><p>Mostre como o local está antes de começar.</p></div>
+  </section>
+  <footer class="camera-controls">
+    <span class="camera-small" aria-hidden="true">▧</span>
+    <label class="camera-shutter" for="capturar-antes" aria-label="Tirar foto de antes"><span></span></label>
+    <input class="visually-hidden" id="capturar-antes" type="file" accept="image/jpeg,image/png" capture="environment">
+    <span class="camera-small" aria-hidden="true">↻</span>
+  </footer>
+  <p class="camera-note">Toque no botão branco para fotografar</p>
+</main>
+<script src="https://mcp.figma.com/mcp/html-to-design/capture.js" async></script>
+</body>
+</html>

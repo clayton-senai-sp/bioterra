@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/fragments :: head('Serviços realizados')}"></head>
+<body>
+<a href="#conteudo" class="skip">Pular para o conteúdo</a>
+<aside th:replace="~{fragments/fragments :: sidebar(${activePage})}"></aside>
+<div class="workspace">
+    <header th:replace="~{fragments/fragments :: topbar('Serviços realizados', ${activePage})}"></header>
+    <main class="main reveal" id="conteudo">
+        <div class="pagehead">
+            <div><div class="eyebrow muted">Bioterra / Gestão de serviços</div><h1 class="mt-2 mb-0">Serviços realizados</h1><p class="muted">Consulte os itens registrados nas ordens de serviço.</p></div>
+            <a class="btn btn-primary" th:href="@{/ordens-servico}">Selecionar uma OS</a>
+        </div>
+        <section class="panel">
+            <div class="panel-head"><h2>Todos os registros</h2><span class="badge-soft" th:text="${#lists.size(itens) + ' registro(s)'}"></span></div>
+            <div class="table-wrap">
+                <table class="table js-datatable">
+                    <caption class="visually-hidden">Serviços realizados cadastrados</caption>
+                    <thead><tr><th>ID</th><th>OS</th><th>Atividade</th><th>Local</th><th>Quantidade</th><th>Resultado</th><th>Ações</th></tr></thead>
+                    <tbody>
+                    <tr th:each="item : ${itens}">
+                        <td th:text="${item.id}"></td>
+                        <td th:text="${'#' + item.ordemServico.id + ' · ' + item.ordemServico.contrato.numero}"></td>
+                        <td th:text="${item.atividade.nome}"></td>
+                        <td th:text="${item.local.nome}"></td>
+                        <td th:text="${item.quantidade == null ? 'Não informada' : item.quantidade.toPlainString() + ' ' + item.unidade}"></td>
+                        <td><span class="badge-soft" th:text="${item.situacaoExecucao.descricao}"></span></td>
+                        <td><a class="btn btn-light" th:href="@{/itens-os/{id}(id=${item.id})}">Consultar</a> <a class="btn btn-light" th:if="${item.ordemServico.editavel}" th:href="@{/itens-os/{id}/editar(id=${item.id})}">Alterar</a></td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+        <div class="callout" th:if="${#lists.isEmpty(itens)}">Ainda não há serviços realizados. Abra uma ordem de serviço e adicione o primeiro item.</div>
+    </main>
+    <footer th:replace="~{fragments/fragments :: footer}"></footer>
+</div>
+<nav th:replace="~{fragments/fragments :: bottomNav}"></nav>
+<th:block th:replace="~{fragments/fragments :: tableScripts}"/>
+</body>
+</html>

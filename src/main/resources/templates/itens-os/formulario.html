@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/fragments :: head(${titulo})}"></head>
+<body>
+<a href="#conteudo" class="skip">Pular para o conteúdo</a>
+<aside th:replace="~{fragments/fragments :: sidebar(${activePage})}"></aside>
+<div class="workspace">
+    <header th:replace="~{fragments/fragments :: topbar(${titulo}, ${activePage})}"></header>
+    <main class="main reveal" id="conteudo">
+        <div class="pagehead"><div><div class="eyebrow muted">Bioterra / Gestão de serviços</div><h1 class="mt-2 mb-0" th:text="${titulo}"></h1><p class="muted" th:text="${'OS #' + ordem.id + ' · ' + ordem.contrato.numero + ' · ' + ordem.contrato.empreendimento.nome}"></p></div><a class="btn btn-light" th:href="@{/ordens-servico/{id}(id=${ordem.id})}">← Voltar à ordem</a></div>
+        <div class="form-layout">
+            <section class="panel">
+                <h2 class="mb-4" th:text="${item.id == null ? 'Dados do serviço realizado' : 'Alterar item #' + item.id}"></h2>
+                <form th:object="${item}" th:action="${item.id == null} ? @{/itens-os} : @{/itens-os/{id}(id=${item.id})}" method="post" autocomplete="off">
+                    <input type="hidden" th:field="*{ordemServicoId}">
+                    <div class="row g-4">
+                        <div class="col-md-6">
+                            <label class="form-label" for="atividadeId">Atividade <span class="required">*</span></label>
+                            <select class="form-select" th:errorclass="is-invalid" id="atividadeId" th:field="*{atividadeId}" required autofocus>
+                                <option value="">Selecione uma opção</option>
+                                <option th:each="atividade : ${atividades}" th:value="${atividade.id}" th:text="${atividade.nome + ' · ' + atividade.categoria}"></option>
+                            </select>
+                            <div class="invalid-feedback" th:errors="*{atividadeId}"></div>
+                            <div class="form-text" th:if="${#lists.isEmpty(atividades)}">Cadastre e ative uma atividade antes de continuar.</div>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label" for="localId">Local de trabalho <span class="required">*</span></label>
+                            <select class="form-select" th:errorclass="is-invalid" id="localId" th:field="*{localId}" required>
+                                <option value="">Selecione uma opção</option>
+                                <option th:each="local : ${locais}" th:value="${local.id}" th:text="${local.nome + ' · ' + local.codigo}"></option>
+                            </select>
+                            <div class="invalid-feedback" th:errors="*{localId}"></div>
+                            <div class="form-text" th:if="${#lists.isEmpty(locais)}">Não há local ativo para o empreendimento desta ordem.</div>
+                        </div>
+                        <div class="col-12"><label class="form-label" for="descricao">O que foi realizado? <span class="required">*</span></label><textarea class="form-control" th:errorclass="is-invalid" id="descricao" th:field="*{descricao}" maxlength="2000" rows="4" required></textarea><div class="invalid-feedback" th:errors="*{descricao}"></div><div class="form-text">Descreva a execução real; o texto do catálogo não será alterado.</div></div>
+                        <div class="col-md-4"><label class="form-label" for="quantidade">Quantidade realizada</label><input class="form-control" th:errorclass="is-invalid" id="quantidade" type="number" th:field="*{quantidade}" min="0.01" step="0.01"><div class="invalid-feedback" th:errors="*{quantidade}"></div></div>
+                        <div class="col-md-4"><label class="form-label" for="unidade">Unidade de medida</label><input class="form-control" th:errorclass="is-invalid" id="unidade" type="text" th:field="*{unidade}" maxlength="40" placeholder="Ex.: m², unidade, hora"><div class="invalid-feedback" th:errors="*{unidade}"></div><div class="form-text">Quantidade e unidade devem ser preenchidas juntas.</div></div>
+                        <div class="col-md-4"><label class="form-label" for="situacaoExecucao">Resultado <span class="required">*</span></label><select class="form-select" th:errorclass="is-invalid" id="situacaoExecucao" th:field="*{situacaoExecucao}" required><option th:each="situacao : ${situacoesExecucao}" th:value="${situacao}" th:text="${situacao.descricao}"></option></select><div class="invalid-feedback" th:errors="*{situacaoExecucao}"></div></div>
+                    </div>
+                    <div class="form-actions"><button class="btn btn-primary" type="submit" th:disabled="${#lists.isEmpty(atividades) or #lists.isEmpty(locais)}">Salvar registro</button><a class="btn btn-light" th:href="@{/ordens-servico/{id}(id=${ordem.id})}">Cancelar</a></div>
+                </form>
+            </section>
+            <aside class="form-aside"><div class="eyebrow mb-3">Registro da execução</div><h2>Um local por item.</h2><p>Quando o mesmo serviço for executado em dois locais, registre dois itens e distribua corretamente as quantidades.</p><hr><p>O local é limitado ao empreendimento atendido pelo contrato desta ordem.</p></aside>
+        </div>
+    </main>
+    <footer th:replace="~{fragments/fragments :: footer}"></footer>
+</div>
+<nav th:replace="~{fragments/fragments :: bottomNav}"></nav>
+</body>
+</html>

@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+    <!-- CONFIGURAÇÃO: charset suporta acentos; viewport adapta a página ao celular. -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="description" content="Bioterra — protótipo acadêmico de gestão de serviços, evidências e paisagismo.">
+    <title>Visão geral | Spring</title>
+    <link rel="icon" href="assets/logoso.png">
+    <link rel="stylesheet" href="assets/vendor/bootstrap.min.css">
+    <link rel="stylesheet" href="assets/vendor/dataTables.bootstrap5.min.css">
+    <link rel="stylesheet" href="assets/theme.css">
+    <link rel="stylesheet" href="assets/backgrounds.css">
+</head>
+<body>
+<a href="#conteudo" class="skip">Pular para o conteúdo</a>
+<!-- MENU: este trecho repetido poderá virar um fragmento Thymeleaf (th:fragment). -->
+<aside class="sidebar">
+
+    <nav aria-label="Menu principal">
+        <a class="navitem active" href="index.html">
+            <span class="navsymbol">⌂</span>Visão geral</a>
+        <a class="navitem " href="campo.html">
+            <span class="navsymbol">☀</span>Meu trabalho</a>
+        <div class="eyebrow">Operação</div>
+        <a class="navitem " href="ordens-servico/listagem.html">
+            <span class="navsymbol" aria-hidden="true">▤</span>Ordens de serviço</a>
+        <div class="eyebrow">Documentação</div>
+        <a class="navitem " href="relatorios/listagem.html">
+            <span class="navsymbol" aria-hidden="true">▥</span>Relatório de serviços prestados</a>
+        <div class="eyebrow">Cadastros</div>
+        <a class="navitem " href="empreendimentos/listagem.html">
+            <span class="navsymbol" aria-hidden="true">▥</span>Empreendimentos</a>
+        <a class="navitem " href="contratos/listagem.html">
+            <span class="navsymbol" aria-hidden="true">▤</span>Contratos</a>
+        <a class="navitem " href="locais/listagem.html">
+            <span class="navsymbol" aria-hidden="true">⌖</span>Locais de trabalho</a>
+        <a class="navitem " href="atividades/listagem.html">
+            <span class="navsymbol" aria-hidden="true">♧</span>Atividades</a>
+        <div class="eyebrow">Pessoas e acesso</div>
+        <a class="navitem " href="usuarios/listagem.html">
+            <span class="navsymbol" aria-hidden="true">♙</span>Usuários</a>
+    </nav>
+    <div class="sidefoot">Cuidar de cada detalhe.<br>
+        <strong>Gunters Tech</strong> · SENAI
+    </div>
+</aside>
+<div class="workspace">
+
+    <!-- CONTEÚDO: Bootstrap usa row e col para organizar a grade responsiva. -->
+    <main class="main reveal" id="conteudo">
+        <div class="pagehead">
+
+            <!-- ESQUERDA -->
+            <div class="pagehead-left">
+
+                <div class="pagehead-logo">
+                    <img src="./assets/logoso.png" alt="Spring">
+                </div>
+
+                <div class="pagehead-info">
+                    <div class="eyebrow muted">
+                        Spring / Gestão de serviços
+                    </div>
+
+                    <h1>
+                        Bom trabalho, Helena.
+                    </h1>
+
+                    <p class="muted">
+                        Sexta-feira, 11 de setembro de 2026
+                    </p>
+                </div>
+
+            </div>
+
+
+            <!-- DIREITA -->
+            <div class="pagehead-right">
+
+                <div class="account">
+                    <span class="avatar" aria-hidden="true">HA</span>
+
+                    <span class="role">
+                Helena Alves<br>
+                Gestora
+            </span>
+                </div>
+
+                <a class="btn btn-primary" href="ordens-servico/form_inserir.html">
+                    ＋ Nova ordem de serviço
+                </a>
+
+            </div>
+
+        </div>
+        <section class="welcome">
+            <div>
+                <div class="eyebrow">Do campo ao relatório</div>
+                <h2>Cuidar da natureza é a nossa essência!</h2>
+                <p>Acompanhe os serviços, revise as evidências e organize a próxima entrega.</p>
+            </div>
+            <a class="btn" href="campo.html">Abrir área de trabalho →</a>
+        </section>
+        <div class="row g-3 mb-4">
+            <div class="col-6 col-xl-3">
+                <section class="stat">
+                    <p>Ordens em aberto</p>
+                    <span class="number">01</span>
+                    <p>Serviço em andamento</p>
+                </section>
+            </div>
+            <div class="col-6 col-xl-3">
+                <section class="stat">
+                    <p>Aguardando revisão</p>
+                    <span class="number">01</span>
+                    <p>Ordem finalizada</p>
+                </section>
+            </div>
+            <div class="col-6 col-xl-3">
+                <section class="stat">
+                    <p>Fotos pendentes</p>
+                    <span class="number">02</span>
+                    <p>Evidências para conferir</p>
+                </section>
+            </div>
+            <div class="col-6 col-xl-3">
+                <section class="stat">
+                    <p>Relatório em preparo</p>
+                    <span class="number">01</span>
+                    <p>Setembro de 2026</p>
+                </section>
+            </div>
+        </div>
+        <!-- PRIMEIRA LINHA: Serviços Recentes (8 colunas) + Próxima Entrega (4 colunas) -->
+        <div class="row g-4 mb-4">
+            <div class="col-lg-8">
+                <section class="panel mb-0">
+                    <div class="panel-head">
+                        <h2>Serviços recentes</h2>
+                        <a class="btn btn-light w-100" href="ordens-servico/listagem.html">Ver listagem →</a>
+                    </div>
+                    <div class="task">
+                        <span class="taskmark">12</span>
+                        <div>
+                            <h3 class="m-0">OS 012 • Canteiro da entrada</h3>
+                            <p>11/09/2026 • CT-2026-012</p>
+                        </div>
+                        <div class="right">
+                            <span class="badge-soft badge-warm">Aberta</span>
+                        </div>
+                    </div>
+                    <div class="task">
+                        <span class="taskmark">11</span>
+                        <div>
+                            <h3 class="m-0">OS 011 • Jardim lateral</h3>
+                            <p>10/09/2026 • CT-2026-012</p>
+                        </div>
+                        <div class="right">
+                            <span class="badge-soft badge-warm">Finalizada</span>
+                        </div>
+                    </div>
+                    <div class="task">
+                        <span class="taskmark">10</span>
+                        <div>
+                            <h3 class="m-0">OS 010 • Área geral</h3>
+                            <p>09/09/2026 • CT-2026-012</p>
+                        </div>
+                        <div class="right">
+                            <span class="badge-soft">Aprovada</span>
+                        </div>
+                    </div>
+                </section>
+            </div>
+            <div class="col-lg-4">
+                <section class="panel mb-0 panel-relatorio">
+                    <div class="eyebrow muted mb-3">Próxima entrega</div>
+                    <h2>Relatório de setembro</h2>
+                    <p class="muted">Unidade Horizonte<br>Contrato CT-2026-012</p>
+                    <span class="badge-soft badge-purple mb-3">Rascunho · versão 1</span>
+                    <hr>
+                    <a class="btn btn-light w-100" href="relatorios/listagem.html">Continuar preparação →</a>
+                </section>
+            </div>
+        </div>
+
+        <!-- TÍTULO DA SEGUNDA LINHA -->
+        <h2 class="mb-3">O que você precisa fazer?</h2>
+
+        <!-- SEGUNDA LINHA: 3 Containers lado a lado (4 colunas cada em telas grandes) -->
+        <div class="row g-4">
+            <div class="col-lg-4 col-md-6">
+                <a class="action-card" href="ordens-servico/visualizar.html">
+                    <span class="num">01 / OPERAÇÃO</span>
+                    <h3>Acompanhar serviço em campo</h3>
+                    <p>Registre a execução e confira as fotos de antes e depois na própria ordem.</p>
+                </a>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <a class="action-card" href="relatorios/listagem.html">
+                    <span class="num">02 / DOCUMENTAÇÃO</span>
+                    <h3>Preparar relatório</h3>
+                    <p>Filtre por contrato e período, confira a prévia e escolha PDF, DOCX ou XLSX.</p>
+                </a>
+            </div>
+            <div class="col-lg-4 col-md-12">
+                <section class="panel mb-0 h-100">
+                    <h2>Natureza e liderança feminina.</h2>
+                    <p class="muted">O cuidado com a paisagem começa com quem conduz e realiza cada projeto.</p>
+                    <hr>
+                    <a class="btn btn-light w-100" href="identidade.html">Conhecer a identidade →</a>
+                </section>
+            </div>
+        </div>
+    </main>
+    <footer class="footer">
+        <span>Spring · Ambiental e Paisagismo</span>
+        <span>Protótipo acadêmico · dados fictícios · nada é salvo</span>
+    </footer>
+</div>
+<nav class="bottom-nav" aria-label="Atalhos de campo">
+    <a href="campo.html">
+        <span aria-hidden="true">⌂</span>Meu trabalho</a>
+    <a href="ordens-servico/form_inserir.html">
+        <span aria-hidden="true">＋</span>Nova OS</a>
+    <a href="ordens-servico/visualizar.html">
+        <span aria-hidden="true">＋</span>Serviço</a>
+    <a href="ordens-servico/listagem.html">
+        <span aria-hidden="true">▤</span>Serviços</a>
+</nav>
+</body>
+</html>

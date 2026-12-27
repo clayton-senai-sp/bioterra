@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <!-- CONFIGURAÇÃO: esta página une ordem, serviços realizados e fotos em um único fluxo. -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Operação da ordem de serviço com serviços executados e fotos de antes e depois.">
+  <title>Operação da OS 012 | Spring</title>
+  <link rel="icon" href="../assets/logoso.png">
+  <link rel="stylesheet" href="../assets/vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="../assets/theme.css">
+  <link rel="stylesheet" href="../assets/backgrounds.css">
+</head>
+<body>
+<a href="#conteudo" class="skip">Pular para o conteúdo</a>
+
+<!-- MENU: a operação agora possui um único ponto de entrada. -->
+<aside class="sidebar">
+  <nav aria-label="Menu principal">
+    <a class="navitem" href="../index.html"><span class="navsymbol">⌂</span>Visão geral</a>
+    <a class="navitem" href="../campo.html"><span class="navsymbol">☀</span>Meu trabalho</a>
+    <div class="eyebrow">Operação</div>
+    <a class="navitem active" href="listagem.html"><span class="navsymbol" aria-hidden="true">▤</span>Ordens de serviço</a>
+    <div class="eyebrow">Documentação</div>
+    <a class="navitem" href="../relatorios/listagem.html"><span class="navsymbol" aria-hidden="true">▥</span>Relatório de serviços prestados</a>
+    <div class="eyebrow">Cadastros</div>
+    <a class="navitem" href="../empreendimentos/listagem.html"><span class="navsymbol" aria-hidden="true">▥</span>Empreendimentos</a>
+    <a class="navitem" href="../contratos/listagem.html"><span class="navsymbol" aria-hidden="true">▤</span>Contratos</a>
+    <a class="navitem" href="../locais/listagem.html"><span class="navsymbol" aria-hidden="true">⌖</span>Locais de trabalho</a>
+    <a class="navitem" href="../atividades/listagem.html"><span class="navsymbol" aria-hidden="true">♧</span>Atividades</a>
+    <div class="eyebrow">Pessoas e acesso</div>
+    <a class="navitem" href="../usuarios/listagem.html"><span class="navsymbol" aria-hidden="true">♙</span>Usuários</a>
+  </nav>
+  <div class="sidefoot">Cuidar de cada detalhe.<br><strong>Gunters Tech</strong> · SENAI</div>
+</aside>
+
+<div class="workspace">
+  <header class="topbar">
+    <details class="mobile-menu">
+      <summary>☰ Menu</summary>
+      <nav aria-label="Menu móvel">
+        <a class="navitem" href="../index.html">⌂ Visão geral</a>
+        <a class="navitem" href="../campo.html">☀ Meu trabalho</a>
+        <div class="eyebrow">Operação</div>
+        <a class="navitem active" href="listagem.html">▤ Ordens de serviço</a>
+        <div class="eyebrow">Documentação</div>
+        <a class="navitem" href="../relatorios/listagem.html">▥ Relatórios</a>
+      </nav>
+    </details>
+    <a class="mobile-logo" href="../index.html"><img src="../assets/logoso.png" alt="Spring"></a>
+    <p class="desktop-label">Operação <span class="muted">/ OS 012</span></p>
+    <div class="account"><span class="avatar" aria-hidden="true">HA</span><span class="role">Helena Alves<br>Gestora</span></div>
+  </header>
+
+  <main class="main reveal" id="conteudo">
+    <div class="pagehead operation-head">
+      <div>
+        <div class="eyebrow">OS 012 · Em andamento</div>
+        <h1 class="mt-2 mb-0">Canteiro da entrada</h1>
+        <p>Unidade Horizonte · Contrato CT-2026-012 · 11/09/2026</p>
+      </div>
+      <a class="btn btn-light" href="listagem.html">← Voltar às ordens</a>
+    </div>
+
+    <!-- RESUMO: mantém as informações principais visíveis sem repetir cadastros. -->
+    <section class="operation-summary" aria-label="Resumo da ordem de serviço">
+      <div><span>Empreendimento</span><strong>Unidade Horizonte</strong></div>
+      <div><span>Responsável</span><strong>Marina Costa</strong></div>
+      <div><span>Serviços</span><strong id="service-count">2 registrados</strong></div>
+      <div><span>Situação</span><strong class="status-open">Aberta</strong></div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head operation-panel-head">
+        <div>
+          <span class="eyebrow muted">Execução da ordem</span>
+          <h2 class="mt-2 mb-1">Serviços realizados</h2>
+          <p class="muted mb-0">Cada serviço reúne seus dados e as evidências de antes e depois.</p>
+        </div>
+        <button class="btn btn-primary" type="button" data-open-service>＋ Adicionar serviço</button>
+      </div>
+
+      <div class="table-wrap">
+        <table class="table operation-table">
+          <caption class="visually-hidden">Serviços registrados na ordem de serviço 012</caption>
+          <thead><tr><th>ID</th><th>Serviço e local</th><th>Execução</th><th>Fotos</th><th>Situação</th><th>Ações</th></tr></thead>
+          <tbody id="service-list">
+            <tr>
+              <td>12</td>
+              <td><strong>Manutenção de canteiros</strong><small>Canteiro da entrada</small></td>
+              <td>11/09/2026<small>Marina Costa · 120 m²</small></td>
+              <td><span class="photo-count before-count">1 Antes</span><span class="photo-count after-count">0 Depois</span></td>
+              <td><span class="badge-soft badge-warm">Parcial</span></td>
+              <td><button class="btn btn-light" type="button" data-edit-service>Alterar</button></td>
+            </tr>
+            <tr>
+              <td>11</td>
+              <td><strong>Roçada de gramado</strong><small>Jardim lateral</small></td>
+              <td>10/09/2026<small>Camila Souza · 300 m²</small></td>
+              <td><span class="photo-count before-count">2 Antes</span><span class="photo-count after-count">2 Depois</span></td>
+              <td><span class="badge-soft">Concluído</span></td>
+              <td><button class="btn btn-light" type="button" data-edit-service>Alterar</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="operation-empty-note" id="operation-message" role="status" aria-live="polite">Protótipo demonstrativo: inclusões permanecem somente até a página ser atualizada.</div>
+    </section>
+  </main>
+
+  <footer class="footer"><span>Bio Terra · Ambiental e Paisagismo</span><span>Protótipo acadêmico · dados fictícios · nada é salvo</span></footer>
+</div>
+
+<nav class="bottom-nav" aria-label="Atalhos de campo">
+  <a href="../campo.html"><span aria-hidden="true">⌂</span>Meu trabalho</a>
+  <a href="listagem.html"><span aria-hidden="true">▤</span>Ordens</a>
+  <button type="button" data-open-service><span aria-hidden="true">＋</span>Serviço</button>
+</nav>
+
+<!-- MODAL NATIVA: dialog evita dependência de Bootstrap JS e será adaptada ao Thymeleaf depois. -->
+<dialog class="service-dialog" id="service-dialog" aria-labelledby="service-dialog-title">
+  <form id="service-form" method="dialog" autocomplete="off">
+    <header class="dialog-header">
+      <div><span class="eyebrow">OS 012 · Canteiro da entrada</span><h2 id="service-dialog-title">Adicionar serviço realizado</h2></div>
+      <button class="dialog-close" type="button" data-close-dialog aria-label="Fechar janela">×</button>
+    </header>
+
+    <div class="dialog-content">
+      <section class="dialog-section" aria-labelledby="dados-servico">
+        <div class="section-title"><span class="section-number">1</span><div><h3 id="dados-servico">Dados do serviço</h3><p>Informe o que foi executado e onde.</p></div></div>
+        <div class="row g-3">
+          <div class="col-md-6"><label class="form-label" for="atividade">Atividade realizada *</label><select class="form-select" id="atividade" required><option value="">Selecione</option><option selected>Manutenção de canteiros</option><option>Roçada de gramado</option><option>Poda de arbustos</option><option>Limpeza da área verde</option></select></div>
+          <div class="col-md-6"><label class="form-label" for="local">Local do serviço *</label><select class="form-select" id="local" required><option value="">Selecione</option><option selected>Canteiro da entrada</option><option>Jardim lateral</option><option>Área geral</option></select></div>
+          <div class="col-md-4"><label class="form-label" for="data-execucao">Data *</label><input class="form-control" id="data-execucao" type="date" value="2026-09-11" required></div>
+          <div class="col-md-4"><label class="form-label" for="responsavel">Responsável *</label><select class="form-select" id="responsavel" required><option>Marina Costa</option><option>Camila Souza</option></select></div>
+          <div class="col-6 col-md-2"><label class="form-label" for="quantidade">Quantidade *</label><input class="form-control" id="quantidade" type="number" min="0.01" step="0.01" value="120" required></div>
+          <div class="col-6 col-md-2"><label class="form-label" for="unidade">Unidade *</label><select class="form-select" id="unidade" required><option>m²</option><option>unidade</option><option>hora</option></select></div>
+          <div class="col-md-8"><label class="form-label" for="descricao">Descrição do que foi realizado *</label><textarea class="form-control" id="descricao" rows="3" required>Limpeza, preparo do solo e manutenção das plantas do canteiro.</textarea></div>
+          <div class="col-md-4"><label class="form-label" for="situacao-servico">Situação *</label><select class="form-select" id="situacao-servico" required><option>Parcial</option><option>Concluído</option></select></div>
+        </div>
+      </section>
+
+      <!-- GALERIAS: os dois grupos deixam evidente quando cada foto deve ser tirada. -->
+      <section class="dialog-section" aria-labelledby="fotos-servico">
+        <div class="section-title"><span class="section-number">2</span><div><h3 id="fotos-servico">Fotos do serviço</h3><p>Registre quantas imagens forem necessárias em cada momento.</p></div></div>
+        <div class="evidence-grid">
+          <section class="evidence-card evidence-before" aria-labelledby="titulo-antes">
+            <div class="evidence-heading"><span class="evidence-icon" aria-hidden="true">◷</span><div><span class="eyebrow">Situação inicial</span><h3 id="titulo-antes">Galeria Antes</h3></div></div>
+            <p>Mostre como o local estava antes de iniciar o serviço.</p>
+            <div class="photo-gallery" id="gallery-before"><div class="gallery-empty"><span>▧</span><strong>Nenhuma foto selecionada</strong><small>Use a câmera ou escolha imagens</small></div></div>
+            <label class="btn evidence-button before-button" for="photos-before">▣ Registrar fotos de antes</label>
+            <input class="visually-hidden" id="photos-before" type="file" accept="image/jpeg,image/png,image/webp" capture="environment" multiple data-gallery="gallery-before">
+          </section>
+
+          <section class="evidence-card evidence-after" aria-labelledby="titulo-depois">
+            <div class="evidence-heading"><span class="evidence-icon" aria-hidden="true">✓</span><div><span class="eyebrow">Resultado final</span><h3 id="titulo-depois">Galeria Depois</h3></div></div>
+            <p>Mostre o resultado depois que o serviço estiver pronto.</p>
+            <div class="photo-gallery" id="gallery-after"><div class="gallery-empty"><span>▧</span><strong>Nenhuma foto selecionada</strong><small>Use a câmera ou escolha imagens</small></div></div>
+            <label class="btn evidence-button after-button" for="photos-after">▣ Registrar fotos de depois</label>
+            <input class="visually-hidden" id="photos-after" type="file" accept="image/jpeg,image/png,image/webp" capture="environment" multiple data-gallery="gallery-after">
+          </section>
+        </div>
+      </section>
+    </div>
+
+    <footer class="dialog-actions">
+      <p><strong>Demonstração:</strong> nenhum dado ou foto será enviado.</p>
+      <div><button class="btn btn-light" type="button" data-close-dialog>Cancelar</button><button class="btn btn-primary" type="submit">Adicionar à listagem</button></div>
+    </footer>
+  </form>
+</dialog>
+
+<script src="../assets/operation.js"></script>
+</body>
+</html>

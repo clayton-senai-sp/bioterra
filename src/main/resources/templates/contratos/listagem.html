@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments/fragments :: head('Contratos')}"></head>
+
+<body>
+
+<a href="#conteudo" class="skip">Pular para o conteúdo</a>
+
+<aside th:replace="~{fragments/fragments :: sidebar(${activePage})}"></aside>
+
+<div class="workspace">
+
+    <header th:replace="~{fragments/fragments :: topbar('Contratos', ${activePage})}"></header>
+
+    <main class="main reveal" id="conteudo">
+
+        <!-- Cabeçalho -->
+        <div class="pagehead">
+            <div>
+                <div class="eyebrow muted">Bioterra / Cadastros</div>
+
+                <h1 class="mt-2 mb-0">Contratos</h1>
+
+                <p class="muted">
+                    Consulte os vínculos de atendimento dos empreendimentos.
+                </p>
+            </div>
+
+            <a class="btn btn-primary" th:href="@{/contratos/novo}">
+                ＋ Inserir contrato
+            </a>
+        </div>
+
+        <!-- Mensagem -->
+        <div class="callout"
+             th:if="${mensagem}"
+             th:text="${mensagem}">
+        </div>
+
+        <!-- Tabela de contratos -->
+        <section class="panel">
+
+            <div class="panel-head">
+                <h2>Todos os registros</h2>
+
+                <span class="badge-soft"
+                      th:text="${#lists.size(contratos) + ' registro(s)'}">
+                </span>
+            </div>
+
+            <div class="table-wrap">
+
+                <table class="table js-datatable">
+
+                    <caption class="visually-hidden">
+                        Contratos cadastrados
+                    </caption>
+
+                    <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Número</th>
+                        <th>Empreendimento</th>
+                        <th>Vigência</th>
+                        <th>Situação</th>
+                        <th>Ações</th>
+                    </tr>
+                    </thead>
+
+                    <tbody>
+
+                    <tr th:each="contrato : ${contratos}">
+
+                        <td th:text="${contrato.id}"></td>
+
+                        <td th:text="${contrato.numero}"></td>
+
+                        <td th:text="${contrato.empreendimento.nome}"></td>
+
+                        <!-- Vigência -->
+                        <td>
+                            <span th:text="${#temporals.format(contrato.inicio, 'dd/MM/yyyy')}"></span>
+
+                            <small class="d-block muted"
+                                   th:text="${contrato.fim == null ? 'Sem data final' : 'até ' + #temporals.format(contrato.fim, 'dd/MM/yyyy')}">
+                            </small>
+                        </td>
+
+                        <!-- Situação -->
+                        <td>
+                                <span class="badge-soft"
+                                      th:classappend="${#strings.equalsIgnoreCase(contrato.situacao.descricao, 'Ativo')} ? ' badge-ativo' : (${#strings.equalsIgnoreCase(contrato.situacao.descricao, 'Encerrado')} ? ' badge-inativo' : '')"
+                                      th:text="${contrato.situacao.descricao}">
+                                </span>
+                        </td>
+
+                        <!-- Ações -->
+                        <td>
+                            <a class="btn btn-light"
+                               th:href="@{/contratos/{id}(id=${contrato.id})}">
+                                Consultar
+                            </a>
+
+                            <a class="btn btn-light"
+                               th:href="@{/contratos/{id}/editar(id=${contrato.id})}">
+                                Alterar
+                            </a>
+                        </td>
+
+                    </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Rodapé -->
+    <footer th:replace="~{fragments/fragments :: footer}"></footer>
+
+</div>
+
+<!-- Navegação inferior -->
+<nav th:replace="~{fragments/fragments :: bottomNav}"></nav>
+
+<!-- Scripts da tabela -->
+<th:block th:replace="~{fragments/fragments :: tableScripts}"/>
+
+</body>
+</html>
+```

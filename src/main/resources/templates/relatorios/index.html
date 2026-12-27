@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/fragments :: head('Relatórios')}"></head>
+<body>
+<a href="#conteudo" class="skip">Pular para o conteúdo</a>
+<aside th:replace="~{fragments/fragments :: sidebar(${activePage})}"></aside>
+<div class="workspace">
+    <header th:replace="~{fragments/fragments :: topbar('Relatórios', ${activePage})}"></header>
+    <main class="main reveal" id="conteudo">
+        <div class="pagehead report-pagehead">
+            <div>
+                <div class="eyebrow">Bioterra / Documentação</div>
+                <h1 class="mt-2 mb-0">Relatório de serviços prestados</h1>
+                <p>Consulte a operação, confira as evidências e gere o documento do período.</p>
+            </div>
+            <span class="report-required">Dados atualizados do sistema</span>
+        </div>
+
+        <div class="callout error" th:if="${mensagemErro}" th:text="${mensagemErro}"></div>
+
+        <form class="panel report-filter-panel" method="get" th:action="@{/relatorios}" th:object="${filtro}">
+            <div class="panel-head">
+                <div><span class="eyebrow muted">Configuração</span><h2 class="mt-2 mb-1">Filtros do relatório</h2><p class="muted mb-0">Combine somente os campos necessários. Os demais considerarão todos os registros.</p></div>
+            </div>
+            <div class="report-filter-grid">
+                <div><label class="form-label" for="inicio">Data inicial</label><input class="form-control" id="inicio" type="date" th:field="*{inicio}" required></div>
+                <div><label class="form-label" for="fim">Data final</label><input class="form-control" id="fim" type="date" th:field="*{fim}" required></div>
+                <div><label class="form-label" for="empreendimentoId">Empreendimento</label><select class="form-select" id="empreendimentoId" th:field="*{empreendimentoId}"><option value="">Todos</option><option th:each="item : ${empreendimentos}" th:value="${item.id}" th:text="${item.nome}"></option></select></div>
+                <div><label class="form-label" for="contratoId">Contrato</label><select class="form-select" id="contratoId" th:field="*{contratoId}"><option value="">Todos</option><option th:each="item : ${contratos}" th:value="${item.id}" th:text="${item.numero + ' · ' + item.empreendimento.nome}"></option></select></div>
+                <div><label class="form-label" for="operadorId">Operador</label><select class="form-select" id="operadorId" th:field="*{operadorId}"><option value="">Todos</option><option th:each="item : ${operadores}" th:value="${item.id}" th:text="${item.nome}"></option></select></div>
+                <div><label class="form-label" for="situacao">Situação da ordem</label><select class="form-select" id="situacao" th:field="*{situacao}"><option value="">Todas</option><option th:each="item : ${situacoes}" th:value="${item}" th:text="${item.descricao}"></option></select></div>
+                <div><label class="form-label" for="atividadeId">Atividade</label><select class="form-select" id="atividadeId" th:field="*{atividadeId}"><option value="">Todas</option><option th:each="item : ${atividades}" th:value="${item.id}" th:text="${item.nome}"></option></select></div>
+                <div><label class="form-label" for="localId">Local de trabalho</label><select class="form-select" id="localId" th:field="*{localId}"><option value="">Todos</option><option th:each="item : ${locais}" th:value="${item.id}" th:text="${item.nome + ' · ' + item.empreendimento.nome}"></option></select></div>
+            </div>
+            <div class="report-filter-actions">
+                <button class="btn btn-primary" type="submit">Aplicar filtros</button>
+                <a class="btn btn-light" th:href="@{/relatorios}">Limpar</a>
+                <span></span>
+                <button class="btn btn-light" type="submit" th:formaction="@{/relatorios/ordens.csv}">↓ Exportar CSV</button>
+                <button class="btn btn-light" type="submit" th:formaction="@{/relatorios/ordens.docx}">▤ Gerar arquivo Word</button>
+                <button class="btn btn-report" type="submit" th:formaction="@{/relatorios/ordens.pdf}">▥ Gerar arquivo PDF</button>
+            </div>
+        </form>
+
+        <section class="report-summary" aria-label="Resumo do relatório">
+            <div><span>Ordens encontradas</span><strong th:text="${resultado.totalOrdens}">0</strong><small>No período selecionado</small></div>
+            <div><span>Serviços registrados</span><strong th:text="${resultado.totalServicos}">0</strong><small th:text="${resultado.atividadesExecutadas + ' atividade(s) diferente(s)'}"></small></div>
+            <div><span>Locais atendidos</span><strong th:text="${resultado.locaisAtendidos}">0</strong><small>Áreas com execução</small></div>
+            <div><span>Evidências aprovadas</span><strong th:text="${resultado.fotosAprovadas + ' / ' + resultado.totalFotos}">0 / 0</strong><small th:text="${resultado.percentualAprovacao + '% das fotos'}"></small></div>
+        </section>
+
+        <section class="panel report-results">
+            <div class="panel-head">
+                <div><span class="eyebrow muted">Resultado</span><h2 class="mt-2 mb-1">Serviços do período</h2><p class="muted mb-0" th:text="${#temporals.format(filtro.inicio, 'dd/MM/yyyy') + ' a ' + #temporals.format(filtro.fim, 'dd/MM/yyyy')}"></p></div>
+                <span class="badge-soft" th:text="${resultado.totalServicos + ' serviço(s)'}"></span>
+            </div>
+            <div class="table-wrap" th:unless="${resultado.vazio}">
+                <table class="table report-table">
+                    <caption class="visually-hidden">Serviços incluídos no relatório</caption>
+                    <thead><tr><th>OS / Data</th><th>Empreendimento</th><th>Atividade e local</th><th>Quantidade</th><th>Operador</th><th>Situação</th><th>Fotos</th></tr></thead>
+                    <tbody>
+                    <th:block th:each="linha : ${resultado.linhas}">
+                        <tr class="report-service-row">
+                            <td><a th:href="@{/ordens-servico/{id}(id=${linha.ordem.id})}" th:text="${'OS #' + linha.ordem.id}"></a><small th:text="${#temporals.format(linha.ordem.dataExecucao, 'dd/MM/yyyy')}"></small></td>
+                            <td><strong th:text="${linha.ordem.contrato.empreendimento.nome}"></strong><small th:text="${linha.ordem.contrato.numero}"></small></td>
+                            <td th:if="${linha.temServico}"><strong th:text="${linha.item.atividade.nome}"></strong><small th:text="${linha.item.local.nome}"></small></td>
+                            <td th:unless="${linha.temServico}"><span class="muted">Sem serviço registrado</span></td>
+                            <td th:text="${linha.temServico && linha.item.quantidade != null ? linha.item.quantidade + ' ' + (linha.item.unidade ?: '') : '—'}"></td>
+                            <td th:text="${linha.ordem.operador.nome}"></td>
+                            <td><span class="badge-soft" th:text="${linha.ordem.situacao.descricao}"></span></td>
+                            <td><strong th:text="${linha.totalFotos}">0</strong><small th:text="${linha.fotosAprovadas + ' aprovada(s)'}"></small></td>
+                        </tr>
+                        <tr class="report-evidence-row" th:if="${linha.temServico}">
+                            <td colspan="7">
+                                <div class="report-inline-evidence-head"><strong>Evidências do serviço</strong><span th:text="${linha.totalFotos == 0 ? 'Nenhuma foto registrada' : linha.totalFotos + ' foto(s) vinculada(s)'}"></span></div>
+                                <div class="report-inline-evidence" th:if="${linha.temFotos}">
+                                    <a th:each="foto : ${linha.fotos}" th:href="@{/fotos/{id}(id=${foto.id})}">
+                                        <img th:src="@{/fotos/{id}/arquivo(id=${foto.id})}" th:alt="${foto.legenda ?: 'Evidência do serviço'}">
+                                        <span><b th:text="${foto.tipo.descricao}"></b><small th:text="${foto.legenda ?: foto.situacao.descricao}"></small></span>
+                                    </a>
+                                </div>
+                                <p class="report-no-evidence" th:unless="${linha.temFotos}">Este serviço ainda não possui fotografias de evidência.</p>
+                            </td>
+                        </tr>
+                    </th:block>
+                    </tbody>
+                </table>
+            </div>
+            <div class="dashboard-empty" th:if="${resultado.vazio}"><span>▥</span><strong>Nenhum registro encontrado</strong><p>Ajuste o período ou remova algum filtro para ampliar a consulta.</p></div>
+        </section>
+
+    </main>
+    <footer th:replace="~{fragments/fragments :: footer}"></footer>
+</div>
+<nav th:replace="~{fragments/fragments :: bottomNav}"></nav>
+</body>
+</html>

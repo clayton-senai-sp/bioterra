@@ -1,0 +1,117 @@
+
+<!doctype html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/fragments :: head('Locais de trabalho')}"></head>
+<body>
+
+<a href="#conteudo" class="skip">Pular para o conteúdo</a>
+
+<aside th:replace="~{fragments/fragments :: sidebar(${activePage})}"></aside>
+
+<div class="workspace">
+
+    <header th:replace="~{fragments/fragments :: topbar('Locais de trabalho', ${activePage})}"></header>
+
+    <main class="main reveal" id="conteudo">
+
+        <div class="pagehead">
+            <div>
+                <div class="eyebrow muted">Bioterra / Cadastros</div>
+                <h1 class="mt-2 mb-0">Locais de trabalho</h1>
+                <p class="muted">
+                    Organize os setores, canteiros e pontos de serviço de cada empreendimento.
+                </p>
+            </div>
+
+            <a class="btn btn-primary" th:href="@{/locais/novo}">
+                ＋ Inserir local
+            </a>
+        </div>
+
+        <div class="callout"
+             th:if="${mensagem}"
+             th:text="${mensagem}">
+        </div>
+
+        <section class="panel">
+
+            <div class="panel-head">
+                <h2>Todos os registros</h2>
+
+                <span class="badge-soft"
+                      th:text="${#lists.size(locais) + ' registro(s)'}">
+                </span>
+            </div>
+
+            <div class="table-wrap">
+
+                <table class="table js-datatable">
+
+                    <caption class="visually-hidden">
+                        Locais de trabalho cadastrados
+                    </caption>
+
+                    <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Código</th>
+                        <th>Local</th>
+                        <th>Empreendimento</th>
+                        <th>Situação</th>
+                        <th>Ações</th>
+                    </tr>
+                    </thead>
+
+                    <tbody>
+
+                    <tr th:each="local : ${locais}">
+
+                        <td th:text="${local.id}"></td>
+
+                        <td th:text="${local.codigo}"></td>
+
+                        <td th:text="${local.nome}"></td>
+
+                        <td th:text="${local.empreendimento.nome}"></td>
+
+                        <td>
+                            <span class="badge-soft"
+                                  th:classappend="${local.ativo} ? ' badge-ativo' : ' badge-inativo'"
+                                  th:text="${local.ativo ? 'Ativo' : 'Inativo'}">
+                            </span>
+                        </td>
+
+                        <td>
+                            <a class="btn btn-light"
+                               th:href="@{/locais/{id}(id=${local.id})}">
+                                Consultar
+                            </a>
+
+                            <a class="btn btn-light"
+                               th:href="@{/locais/{id}/editar(id=${local.id})}">
+                                Alterar
+                            </a>
+                        </td>
+
+                    </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer th:replace="~{fragments/fragments :: footer}"></footer>
+
+</div>
+
+<nav th:replace="~{fragments/fragments :: bottomNav}"></nav>
+
+<th:block th:replace="~{fragments/fragments :: tableScripts}"/>
+
+</body>
+</html>

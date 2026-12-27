@@ -1,0 +1,198 @@
+
+<!doctype html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="head(titulo)">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="description" content="Bioterra — gestão de serviços, evidências e paisagismo.">
+
+    <title th:text="${titulo + ' | Bioterra'}">Bioterra</title>
+
+    <link rel="icon" th:href="@{/assets/logoso.png}">
+    <link rel="stylesheet" th:href="@{/assets/vendor/bootstrap.min.css}">
+    <link rel="stylesheet" th:href="@{/assets/vendor/dataTables.bootstrap5.min.css}">
+    <link rel="stylesheet" th:href="@{/assets/theme.css}">
+    <link rel="stylesheet" th:href="@{/assets/backgrounds.css}">
+</head>
+
+<body>
+
+<th:block th:fragment="navItems(activePage)">
+
+    <a class="navitem"
+       th:classappend="${activePage == 'inicio'} ? 'active'"
+       th:href="@{/}">
+        <span class="navsymbol">⌂</span>
+        Visão geral
+    </a>
+
+    <div class="eyebrow">Operação</div>
+
+    <a class="navitem"
+       th:classappend="${activePage == 'ordens-servico'} ? 'active'"
+       th:href="@{/ordens-servico}">
+        <span class="navsymbol" aria-hidden="true">▤</span>
+        Ordens de serviço
+    </a>
+
+    <th:block th:if="${ehGestao}">
+
+        <div class="eyebrow">Documentação</div>
+
+        <a class="navitem"
+           th:classappend="${activePage == 'relatorios'} ? 'active'"
+           th:href="@{/relatorios}">
+            <span class="navsymbol" aria-hidden="true">▥</span>
+            Relatórios
+        </a>
+
+        <div class="eyebrow">Cadastros</div>
+
+        <a class="navitem"
+           th:classappend="${activePage == 'empreendimentos'} ? 'active'"
+           th:href="@{/empreendimentos}">
+            <span class="navsymbol" aria-hidden="true">▥</span>
+            Empreendimentos
+        </a>
+
+        <a class="navitem"
+           th:classappend="${activePage == 'contratos'} ? 'active'"
+           th:href="@{/contratos}">
+            <span class="navsymbol" aria-hidden="true">▤</span>
+            Contratos
+        </a>
+
+        <a class="navitem"
+           th:classappend="${activePage == 'locais'} ? 'active'"
+           th:href="@{/locais}">
+            <span class="navsymbol" aria-hidden="true">⌖</span>
+            Locais de trabalho
+        </a>
+
+        <a class="navitem"
+           th:classappend="${activePage == 'atividades'} ? 'active'"
+           th:href="@{/atividades}">
+            <span class="navsymbol" aria-hidden="true">♧</span>
+            Atividades
+        </a>
+
+    </th:block>
+
+    <th:block th:if="${ehAdministrador}">
+
+        <div class="eyebrow">Pessoas e acesso</div>
+
+        <a class="navitem"
+           th:classappend="${activePage == 'usuarios'} ? 'active'"
+           th:href="@{/usuarios}">
+            <span class="navsymbol" aria-hidden="true">♙</span>
+            Usuários
+        </a>
+
+    </th:block>
+
+</th:block>
+
+
+<aside class="sidebar" th:fragment="sidebar(activePage)">
+
+    <a class="brand" th:href="@{/}">
+        <img th:src="@{/assets/logoso.png}"
+             alt="Bioterra — sistema de gestão ambiental">
+    </a>
+
+    <nav aria-label="Menu principal">
+        <th:block th:replace="~{fragments/fragments :: navItems(${activePage})}"/>
+    </nav>
+
+    <div class="sidefoot">
+        Cuidar de cada detalhe.<br>
+        <strong>Gunters Tech</strong> · SENAI
+    </div>
+
+</aside>
+
+
+<header class="topbar" th:fragment="topbar(titulo, activePage)">
+
+    <details class="mobile-menu">
+        <summary>☰ Menu</summary>
+
+        <nav aria-label="Menu móvel">
+            <th:block th:replace="~{fragments/fragments :: navItems(${activePage})}"/>
+        </nav>
+    </details>
+
+    <a class="mobile-logo" th:href="@{/}">
+        <img th:src="@{/assets/logoso.png}" alt="Bioterra">
+    </a>
+
+    <p class="desktop-label">
+        Gestão de serviços
+        <span class="muted" th:text="${' / ' + titulo}"></span>
+    </p>
+
+    <!-- Conta do usuário: nome exibido apenas uma vez -->
+    <div class="account" th:if="${usuarioLogado != null}">
+
+        <span class="avatar"
+              aria-hidden="true"
+              th:text="${usuarioLogado.iniciais}">
+        </span>
+
+        <span class="role">
+            <span th:text="${usuarioLogado.nome}"></span>
+        </span>
+
+        <form th:action="@{/logout}" method="post">
+            <button class="btn btn-light btn-sm" type="submit">
+                Sair
+            </button>
+        </form>
+
+    </div>
+
+</header>
+
+
+<footer class="footer" th:fragment="footer">
+
+    <span>Bioterra · Ambiental e Paisagismo</span>
+    <span>Gunters Tech · SENAI</span>
+
+</footer>
+
+
+<nav class="bottom-nav"
+     aria-label="Atalhos de campo"
+     th:fragment="bottomNav">
+
+    <a th:href="@{/}">
+        <span aria-hidden="true">⌂</span>
+        Início
+    </a>
+
+    <a th:href="@{/ordens-servico/novo}">
+        <span aria-hidden="true">＋</span>
+        Nova OS
+    </a>
+
+    <a th:href="@{/ordens-servico}">
+        <span aria-hidden="true">▤</span>
+        Serviços
+    </a>
+
+</nav>
+
+
+<th:block th:fragment="tableScripts">
+
+    <script th:src="@{/assets/vendor/jquery.min.js}"></script>
+    <script th:src="@{/assets/vendor/dataTables.min.js}"></script>
+    <script th:src="@{/assets/vendor/dataTables.bootstrap5.min.js}"></script>
+    <script th:src="@{/assets/tables.js}"></script>
+
+</th:block>
+
+</body>
+</html>

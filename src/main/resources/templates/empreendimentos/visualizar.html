@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/fragments :: head('Consultar empreendimento')}"></head>
+<body>
+<a href="#conteudo" class="skip">Pular para o conteúdo</a>
+<aside th:replace="~{fragments/fragments :: sidebar(${activePage})}"></aside>
+<div class="workspace">
+    <header th:replace="~{fragments/fragments :: topbar('Consultar empreendimento', ${activePage})}"></header>
+    <main class="main reveal" id="conteudo">
+        <div class="pagehead"><div><div class="eyebrow muted">Bioterra / Cadastros</div><h1 class="mt-2 mb-0">Consultar empreendimento</h1></div><div><a class="btn btn-light" th:href="@{/empreendimentos}">← Voltar</a> <a class="btn btn-primary" th:href="@{/empreendimentos/{id}/editar(id=${empreendimento.id})}">Alterar</a></div></div>
+        <section class="panel">
+            <span class="eyebrow muted" th:text="${'Registro #' + empreendimento.id}"></span><h2 class="mt-2" th:text="${empreendimento.nome}"></h2><p th:text="${empreendimento.endereco}"></p><span class="badge-soft" th:text="${empreendimento.ativo ? 'Ativo' : 'Inativo'}"></span><hr>
+            <div class="row g-4"><div class="col-md-4"><strong>Responsável</strong><p th:text="${empreendimento.responsavelNome}"></p></div><div class="col-md-4"><strong>E-mail</strong><p th:text="${empreendimento.responsavelEmail}"></p></div><div class="col-md-4"><strong>Telefone</strong><p th:text="${empreendimento.responsavelTelefone}"></p></div><div class="col-md-4"><strong>Área verde total</strong><p th:text="${empreendimento.areaVerdeM2 == null ? 'Não informada' : empreendimento.areaVerdeM2 + ' m²'}"></p></div></div>
+        </section>
+    </main>
+    <footer th:replace="~{fragments/fragments :: footer}"></footer>
+</div>
+<nav th:replace="~{fragments/fragments :: bottomNav}"></nav>
+</body>
+</html>

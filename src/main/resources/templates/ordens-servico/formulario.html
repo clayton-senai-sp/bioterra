@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments/fragments :: head(${titulo})}"></head>
+
+<body>
+
+<a href="#conteudo" class="skip">Pular para o conteúdo</a>
+
+<aside th:replace="~{fragments/fragments :: sidebar(${activePage})}"></aside>
+
+<div class="workspace">
+
+    <header th:replace="~{fragments/fragments :: topbar(${titulo}, ${activePage})}"></header>
+
+    <main class="main reveal" id="conteudo">
+
+        <!-- Cabeçalho da página -->
+        <div class="pagehead">
+            <div>
+                <div class="eyebrow muted">
+                    Bioterra / Gestão de serviços
+                </div>
+
+                <h1 class="mt-2 mb-0" th:text="${titulo}">
+                    Alterar ordem de serviço
+                </h1>
+
+                <p class="muted">
+                    Preencha os dados da ordem de serviço.
+                </p>
+            </div>
+
+            <a class="btn btn-light" th:href="@{/ordens-servico}">
+                ← Voltar
+            </a>
+        </div>
+
+        <!-- Mensagens de sucesso e erro -->
+        <div th:if="${mensagem != null}"
+             class="alert alert-success"
+             role="status"
+             aria-live="polite"
+             th:text="${mensagem}">
+        </div>
+
+        <div th:if="${mensagemErro != null}"
+             class="alert alert-danger"
+             role="alert"
+             aria-live="assertive"
+             th:text="${mensagemErro}">
+        </div>
+
+        <div class="row g-4">
+
+            <!-- Formulário -->
+            <div class="col-12 col-xl-8">
+
+                <section class="panel">
+
+                    <form th:object="${ordem}"
+                          th:action="${ordem.id == null}
+                              ? @{/ordens-servico}
+                              : @{/ordens-servico/{id}(id=${ordem.id})}"
+                          method="post">
+
+                        <input type="hidden" th:field="*{id}">
+
+                        <div class="row g-4">
+
+                            <!-- Contrato -->
+                            <div class="col-12 col-md-6">
+
+                                <label class="form-label" for="contratoId">
+                                    Contrato <span class="required">*</span>
+                                </label>
+
+                                <select class="form-select"
+                                        id="contratoId"
+                                        th:field="*{contratoId}"
+                                        th:errorclass="is-invalid"
+                                        required>
+
+                                    <option value="">
+                                        Selecione um contrato
+                                    </option>
+
+                                    <option th:each="contrato : ${contratos}"
+                                            th:value="${contrato.id}"
+                                            th:text="${contrato.id}">
+                                    </option>
+
+                                </select>
+
+                                <div class="invalid-feedback"
+                                     th:errors="*{contratoId}">
+                                </div>
+
+                            </div>
+
+                            <!-- Operador responsável -->
+                            <div class="col-12 col-md-6">
+
+                                <label class="form-label" for="operadorId">
+                                    Operador responsável
+                                    <span class="required">*</span>
+                                </label>
+
+                                <select class="form-select"
+                                        id="operadorId"
+                                        th:field="*{operadorId}"
+                                        th:errorclass="is-invalid"
+                                        required>
+
+                                    <option value="">
+                                        Selecione um operador
+                                    </option>
+
+                                    <option th:each="operador : ${operadores}"
+                                            th:value="${operador.id}"
+                                            th:text="${operador.nome}">
+                                    </option>
+
+                                </select>
+
+                                <div class="invalid-feedback"
+                                     th:errors="*{operadorId}">
+                                </div>
+
+                            </div>
+
+                            <!-- Data do serviço -->
+                            <div class="col-12 col-md-6">
+
+                                <label class="form-label" for="dataExecucao">
+                                    Data do serviço
+                                    <span class="required">*</span>
+                                </label>
+
+                                <input class="form-control"
+                                       id="dataExecucao"
+                                       type="date"
+                                       th:field="*{dataExecucao}"
+                                       th:errorclass="is-invalid"
+                                       required>
+
+                                <div class="invalid-feedback"
+                                     th:errors="*{dataExecucao}">
+                                </div>
+
+                                <div class="form-text">
+                                    Deve estar dentro da vigência do contrato.
+                                </div>
+
+                            </div>
+
+                            <!-- Situação -->
+                            <div class="col-12 col-md-6">
+
+                                <label class="form-label" for="situacaoAtual">
+                                    Situação
+                                </label>
+
+                                <input class="form-control"
+                                       id="situacaoAtual"
+                                       type="text"
+                                       th:value="${ordem.id == null
+                                           ? 'Em desenvolvimento'
+                                           : 'Consulte a situação atual da ordem'}"
+                                       readonly>
+
+                                <div class="form-text">
+                                    A situação é atualizada conforme as etapas
+                                    de execução e aprovação.
+                                </div>
+
+                            </div>
+
+                            <!-- Observações -->
+                            <div class="col-12">
+
+                                <label class="form-label" for="observacao">
+                                    Observações
+                                </label>
+
+                                <textarea class="form-control"
+                                          id="observacao"
+                                          rows="5"
+                                          maxlength="2000"
+                                          th:field="*{observacao}"
+                                          th:errorclass="is-invalid"
+                                          placeholder="Informe observações sobre o serviço..."></textarea>
+
+                                <div class="invalid-feedback"
+                                     th:errors="*{observacao}">
+                                </div>
+
+                                <div class="form-text">
+                                    Máximo de 2.000 caracteres.
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <!-- Botões de ação -->
+                        <div class="d-flex flex-wrap justify-content-end gap-2 mt-4">
+
+                            <a class="btn btn-light"
+                               th:href="@{/ordens-servico}">
+                                Cancelar
+                            </a>
+
+                            <button class="btn btn-primary" type="submit">
+                                <i class="bi bi-check-lg me-1"></i>
+                                Salvar ordem
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </section>
+
+            </div>
+
+            <!-- Orientações -->
+            <div class="col-12 col-xl-4">
+
+                <section class="panel">
+
+                    <div class="panel-head">
+                        <h2>Orientações</h2>
+                    </div>
+
+                    <p class="muted">
+                        Confira o contrato, o operador responsável e a data
+                        antes de salvar a ordem de serviço.
+                    </p>
+
+                    <hr>
+
+                    <h3 class="h6">Fluxo da ordem</h3>
+
+                    <ul class="muted">
+
+                        <li class="mb-2">
+                            <strong>Em desenvolvimento:</strong>
+                            execução do serviço e registro dos itens e fotos.
+                        </li>
+
+                        <li class="mb-2">
+                            <strong>Em aprovação:</strong>
+                            etapa de revisão após a finalização.
+                        </li>
+
+                        <li>
+                            <strong>Finalizado:</strong>
+                            situação após aprovação pela pessoa responsável
+                            pela revisão.
+                        </li>
+
+                    </ul>
+
+                    <hr>
+
+                    <p class="muted mb-0">
+                        A finalização depende dos itens executados e das
+                        respectivas fotos obrigatórias. A aprovação é feita
+                        pela gestora ou administradora autorizada.
+                    </p>
+
+                </section>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- Rodapé -->
+    <footer th:replace="~{fragments/fragments :: footer}"></footer>
+
+</div>
+
+<!-- Navegação inferior -->
+<nav th:replace="~{fragments/fragments :: bottomNav}"></nav>
+
+</body>
+</html>

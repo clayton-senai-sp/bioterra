@@ -1,0 +1,102 @@
+
+<!doctype html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/fragments :: head('Consultar local de trabalho')}"></head>
+<body>
+<a href="#conteudo" class="skip">Pular para o conteúdo</a>
+
+<aside th:replace="~{fragments/fragments :: sidebar(${activePage})}"></aside>
+
+<div class="workspace">
+    <header th:replace="~{fragments/fragments :: topbar('Consultar local de trabalho', ${activePage})}"></header>
+
+    <main class="main reveal" id="conteudo">
+
+        <div class="pagehead">
+            <div>
+                <div class="eyebrow muted">Bioterra / Cadastros</div>
+                <h1 class="mt-2 mb-0">Consultar local de trabalho</h1>
+            </div>
+
+            <div class="detail-actions">
+                <a class="btn btn-light" th:href="@{/locais}">
+                    ← Voltar
+                </a>
+                <a class="btn btn-primary"
+                   th:href="@{/locais/{id}/editar(id=${local.id})}">
+                    Alterar
+                </a>
+            </div>
+        </div>
+
+        <section class="panel local-detail">
+
+            <span class="eyebrow muted"
+                  th:text="${'Registro #' + local.id}">
+            </span>
+
+            <h2 class="mt-2" th:text="${local.nome}"></h2>
+
+            <p th:text="${local.empreendimento.nome}"></p>
+
+            <span class="badge-soft"
+                  th:classappend="${local.ativo} ? ' badge-ativo' : ' badge-inativo'"
+                  th:text="${local.ativo ? 'Ativo' : 'Inativo'}">
+            </span>
+
+            <hr>
+
+            <!-- Informações principais -->
+            <div class="detail-grid">
+
+                <div class="detail-item">
+                    <strong>Código</strong>
+                    <p th:text="${local.codigo}"></p>
+                </div>
+
+                <div class="detail-item">
+                    <strong>Empreendimento</strong>
+                    <p th:text="${local.empreendimento.nome + ' · #' + local.empreendimento.id}"></p>
+                </div>
+
+            </div>
+
+            <!-- Endereço -->
+            <div class="address-section">
+
+                <h3>Endereço do local</h3>
+
+                <div class="address-grid">
+
+                    <div class="detail-item">
+                        <strong>Cidade</strong>
+                        <p th:text="${!#strings.isEmpty(local.cidade) ? local.cidade : 'Não informado'}"></p>
+                    </div>
+
+                    <div class="detail-item">
+                        <strong>Rua</strong>
+                        <p th:text="${!#strings.isEmpty(local.rua) ? local.rua : 'Não informado'}"></p>
+                    </div>
+
+                    <div class="detail-item">
+                        <strong>Bairro</strong>
+                        <p th:text="${!#strings.isEmpty(local.bairro) ? local.bairro : 'Não informado'}"></p>
+                    </div>
+
+                    <div class="detail-item">
+                        <strong>Número</strong>
+                        <p th:text="${!#strings.isEmpty(local.numero) ? local.numero : 'Não informado'}"></p>
+                    </div>
+
+                </div>
+            </div>
+
+        </section>
+    </main>
+
+    <footer th:replace="~{fragments/fragments :: footer}"></footer>
+</div>
+
+<nav th:replace="~{fragments/fragments :: bottomNav}"></nav>
+</body>
+</html>

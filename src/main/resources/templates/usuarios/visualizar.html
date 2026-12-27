@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/fragments :: head('Consultar usuário')}"></head>
+<body>
+<a href="#conteudo" class="skip">Pular para o conteúdo</a>
+<aside th:replace="~{fragments/fragments :: sidebar(${activePage})}"></aside>
+<div class="workspace">
+    <header th:replace="~{fragments/fragments :: topbar('Consultar usuário', ${activePage})}"></header>
+    <main class="main reveal" id="conteudo">
+        <div class="pagehead"><div><div class="eyebrow muted">Bioterra / Pessoas e acesso</div><h1 class="mt-2 mb-0">Consultar usuário</h1></div><div><a class="btn btn-light" th:href="@{/usuarios}">← Voltar</a> <a class="btn btn-primary" th:href="@{/usuarios/{id}/editar(id=${usuario.id})}">Alterar</a></div></div>
+        <section class="panel">
+            <span class="eyebrow muted" th:text="${'Registro #' + usuario.id}"></span><h2 class="mt-2" th:text="${usuario.nome}"></h2><p th:text="${usuario.login}"></p><span class="badge-soft" th:text="${usuario.ativo ? 'Ativo' : 'Inativo'}"></span><hr>
+            <div class="row g-4"><div class="col-md-4"><strong>Perfil</strong><p th:text="${usuario.perfil.descricao}"></p></div><div class="col-12"><strong>Contratos autorizados</strong><p class="muted mt-2" th:if="${#sets.isEmpty(usuario.contratosAutorizados)}">Nenhum contrato autorizado.</p><ul th:unless="${#sets.isEmpty(usuario.contratosAutorizados)}"><li th:each="contrato : ${usuario.contratosAutorizados}" th:text="${contrato.numero + ' · ' + contrato.empreendimento.nome}"></li></ul></div></div>
+        </section>
+    </main>
+    <footer th:replace="~{fragments/fragments :: footer}"></footer>
+</div>
+<nav th:replace="~{fragments/fragments :: bottomNav}"></nav>
+</body>
+</html>

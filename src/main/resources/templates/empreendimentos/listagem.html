@@ -1,0 +1,145 @@
+```html
+<!doctype html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments/fragments :: head('Empreendimentos')}"></head>
+
+<body>
+
+<a href="#conteudo" class="skip">Pular para o conteúdo</a>
+
+<aside th:replace="~{fragments/fragments :: sidebar(${activePage})}"></aside>
+
+<div class="workspace">
+
+    <header th:replace="~{fragments/fragments :: topbar('Empreendimentos', ${activePage})}"></header>
+
+    <main class="main reveal" id="conteudo">
+
+        <!-- Cabeçalho -->
+        <div class="pagehead">
+            <div>
+                <div class="eyebrow muted">Bioterra / Cadastros</div>
+
+                <h1 class="mt-2 mb-0">Empreendimentos</h1>
+
+                <p class="muted">
+                    Organize as unidades atendidas e seus contatos responsáveis.
+                </p>
+            </div>
+
+            <a class="btn btn-primary" th:href="@{/empreendimentos/novo}">
+                ＋ Inserir empreendimento
+            </a>
+        </div>
+
+        <!-- Mensagem -->
+        <div class="callout"
+             th:if="${mensagem}"
+             th:text="${mensagem}">
+        </div>
+
+        <!-- Tabela de empreendimentos -->
+        <section class="panel">
+
+            <div class="panel-head">
+                <h2>Todos os registros</h2>
+
+                <span class="badge-soft"
+                      th:text="${#lists.size(empreendimentos) + ' registro(s)'}">
+                </span>
+            </div>
+
+            <div class="table-wrap">
+
+                <table class="table js-datatable">
+
+                    <caption class="visually-hidden">
+                        Empreendimentos cadastrados
+                    </caption>
+
+                    <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Empreendimento</th>
+                        <th>Responsável</th>
+                        <th>Situação</th>
+                        <th>Ações</th>
+                    </tr>
+                    </thead>
+
+                    <tbody>
+
+                    <tr th:each="item : ${empreendimentos}">
+
+                        <td th:text="${item.id}"></td>
+
+                        <!-- Nome e endereço -->
+                        <td>
+                            <span th:text="${item.nome}"></span>
+
+                            <small class="d-block muted"
+                                   th:text="${item.endereco}">
+                            </small>
+                        </td>
+
+                        <!-- Dados do responsável -->
+                        <td>
+                            <span th:text="${item.responsavelNome}"></span>
+
+                            <small class="d-block muted"
+                                   th:text="${item.responsavelEmail}">
+                            </small>
+
+                            <small class="d-block muted"
+                                   th:text="${item.responsavelTelefone}">
+                            </small>
+                        </td>
+
+                        <!-- Situação: verde para ativo e vermelho para inativo -->
+                        <td>
+                                <span class="badge-soft"
+                                      th:classappend="${item.ativo} ? ' badge-ativo' : ' badge-inativo'"
+                                      th:text="${item.ativo ? 'Ativo' : 'Inativo'}">
+                                </span>
+                        </td>
+
+                        <!-- Ações -->
+                        <td>
+                            <a class="btn btn-light"
+                               th:href="@{/empreendimentos/{id}(id=${item.id})}">
+                                Consultar
+                            </a>
+
+                            <a class="btn btn-light"
+                               th:href="@{/empreendimentos/{id}/editar(id=${item.id})}">
+                                Alterar
+                            </a>
+                        </td>
+
+                    </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Rodapé -->
+    <footer th:replace="~{fragments/fragments :: footer}"></footer>
+
+</div>
+
+<!-- Navegação inferior -->
+<nav th:replace="~{fragments/fragments :: bottomNav}"></nav>
+
+<!-- Scripts da tabela -->
+<th:block th:replace="~{fragments/fragments :: tableScripts}"/>
+
+</body>
+</html>
+```

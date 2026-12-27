@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/fragments :: head('Registrar fotos do serviço')}"></head>
+<body class="worker-body">
+<a href="#conteudo" class="skip">Pular para o conteúdo</a>
+<header class="worker-topbar">
+    <a th:href="@{/ordens-servico}" aria-label="Voltar às ordens"><img th:src="@{/assets/logoso.png}" alt="Bioterra"></a>
+    <div><strong th:text="${'Olá, ' + usuarioLogado.primeiroNome}">Olá</strong><span>Registre seu serviço</span></div>
+    <form th:action="@{/logout}" method="post"><button class="worker-logout" type="submit">Sair</button></form>
+</header>
+
+<main class="worker-simple reveal" id="conteudo">
+    <a class="worker-back" th:href="@{/ordens-servico/{id}(id=${item.ordemServico.id})}">← Voltar para a OS</a>
+    <section class="worker-service">
+        <div class="eyebrow" th:text="${'OS ' + item.ordemServico.id + ' · ' + item.ordemServico.situacao.descricao}"></div>
+        <h1 th:text="${item.local.nome}">Local do serviço</h1>
+        <p th:text="${item.ordemServico.contrato.empreendimento.nome + ' · ' + item.atividade.nome}"></p>
+    </section>
+
+    <div class="worker-alert worker-alert-success" role="status" th:if="${mensagem}" th:text="${mensagem}"></div>
+    <div class="worker-alert worker-alert-error" role="alert" th:if="${mensagemErro}" th:text="${mensagemErro}"></div>
+
+    <section class="worker-instruction" aria-labelledby="titulo-fotos">
+        <span class="worker-step" aria-hidden="true">1</span>
+        <div><h2 id="titulo-fotos">O que você quer registrar?</h2><p>Toque em um botão, tire a foto e confira antes de salvar.</p></div>
+    </section>
+
+    <div class="worker-photo-grid" th:classappend="${!item.ordemServico.editavel} ? ' is-readonly'">
+        <form class="worker-photo-card before-card js-photo-form" th:action="@{/fotos/registro}" method="post" enctype="multipart/form-data">
+            <input type="hidden" name="itemId" th:value="${item.id}">
+            <input type="hidden" name="tipo" value="ANTES">
+            <input class="js-captured-at" type="hidden" name="capturadaEm">
+            <input type="hidden" name="origemDataCaptura" value="Dispositivo do operador">
+            <span class="photo-symbol" aria-hidden="true">📷</span>
+            <div><div class="eyebrow">Primeiro registro</div><h2>Foto de antes</h2><p>Mostre como o local está antes de começar.</p></div>
+            <div class="worker-preview js-preview" hidden><img alt="Prévia da foto de antes"><button type="button" class="js-remove-photo">Tirar outra</button></div>
+            <input class="visually-hidden js-photo-input" id="foto-antes" name="arquivo" type="file" accept="image/jpeg,image/png,image/webp" capture="environment" required>
+            <button class="btn worker-camera camera-before js-open-camera" type="button" data-target="foto-antes" th:disabled="${!item.ordemServico.editavel}">📷 Tirar foto de antes</button>
+            <button class="btn worker-save js-save-photo" type="submit" hidden>Salvar foto de antes</button>
+        </form>
+
+        <form class="worker-photo-card after-card js-photo-form" th:action="@{/fotos/registro}" method="post" enctype="multipart/form-data">
+            <input type="hidden" name="itemId" th:value="${item.id}">
+            <input type="hidden" name="tipo" value="DEPOIS">
+            <input class="js-captured-at" type="hidden" name="capturadaEm">
+            <input type="hidden" name="origemDataCaptura" value="Dispositivo do operador">
+            <span class="photo-symbol" aria-hidden="true">▧</span>
+            <div><div class="eyebrow">Registro final</div><h2>Foto de depois</h2><p>Mostre como o local ficou ao terminar.</p></div>
+            <div class="worker-preview js-preview" hidden><img alt="Prévia da foto de depois"><button type="button" class="js-remove-photo">Tirar outra</button></div>
+            <input class="visually-hidden js-photo-input" id="foto-depois" name="arquivo" type="file" accept="image/jpeg,image/png,image/webp" capture="environment" required>
+            <button class="btn worker-camera camera-after js-open-camera" type="button" data-target="foto-depois" th:disabled="${!item.ordemServico.editavel}">▧ Tirar foto de depois</button>
+            <button class="btn worker-save js-save-photo" type="submit" hidden>Salvar foto de depois</button>
+        </form>
+    </div>
+    <p class="worker-demo" th:if="${item.ordemServico.editavel}"><strong>No celular:</strong> a câmera traseira será aberta. Você também pode escolher uma foto já existente, dependendo do aparelho.</p>
+    <p class="worker-demo" th:unless="${item.ordemServico.editavel}">Esta ordem não permite novos registros. As fotos salvas continuam disponíveis abaixo.</p>
+
+    <section class="worker-instruction worker-gallery-title" aria-labelledby="titulo-galeria">
+        <span class="worker-step" aria-hidden="true">2</span>
+        <div><h2 id="titulo-galeria">Galeria do serviço</h2><p>Compare os registros de antes e depois.</p></div>
+    </section>
+
+    <section class="worker-gallery">
+        <div class="worker-gallery-column before-gallery">
+            <div class="worker-gallery-head"><h3>Antes</h3><span th:text="${#lists.size(fotosAntes)}">0</span></div>
+            <div class="worker-gallery-grid" th:unless="${#lists.isEmpty(fotosAntes)}">
+                <a th:each="foto : ${fotosAntes}" th:href="@{/fotos/{id}(id=${foto.id})}">
+                    <img loading="lazy" th:src="@{/fotos/{id}/arquivo(id=${foto.id})}" th:alt="${foto.legenda == null ? 'Foto de antes' : foto.legenda}">
+                    <small th:text="${#temporals.format(foto.enviadaEmLocal, 'dd/MM · HH:mm')}"></small>
+                </a>
+            </div>
+            <p class="worker-gallery-empty" th:if="${#lists.isEmpty(fotosAntes)}">A foto de antes ainda não foi registrada.</p>
+        </div>
+        <div class="worker-gallery-column after-gallery">
+            <div class="worker-gallery-head"><h3>Depois</h3><span th:text="${#lists.size(fotosDepois)}">0</span></div>
+            <div class="worker-gallery-grid" th:unless="${#lists.isEmpty(fotosDepois)}">
+                <a th:each="foto : ${fotosDepois}" th:href="@{/fotos/{id}(id=${foto.id})}">
+                    <img loading="lazy" th:src="@{/fotos/{id}/arquivo(id=${foto.id})}" th:alt="${foto.legenda == null ? 'Foto de depois' : foto.legenda}">
+                    <small th:text="${#temporals.format(foto.enviadaEmLocal, 'dd/MM · HH:mm')}"></small>
+                </a>
+            </div>
+            <p class="worker-gallery-empty" th:if="${#lists.isEmpty(fotosDepois)}">A foto de depois ainda não foi registrada.</p>
+        </div>
+    </section>
+
+    <section class="worker-general" th:unless="${#lists.isEmpty(fotosGerais)}">
+        <h3>Outros registros</h3>
+        <div class="worker-gallery-grid"><a th:each="foto : ${fotosGerais}" th:href="@{/fotos/{id}(id=${foto.id})}"><img loading="lazy" th:src="@{/fotos/{id}/arquivo(id=${foto.id})}" th:alt="${foto.legenda == null ? 'Foto geral' : foto.legenda}"></a></div>
+    </section>
+</main>
+<script th:src="@{/assets/registro-operador.js}"></script>
+</body>
+</html>

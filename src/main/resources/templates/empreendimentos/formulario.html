@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/fragments :: head(${titulo})}"></head>
+<body>
+<a href="#conteudo" class="skip">Pular para o conteúdo</a>
+<aside th:replace="~{fragments/fragments :: sidebar(${activePage})}"></aside>
+<div class="workspace">
+    <header th:replace="~{fragments/fragments :: topbar(${titulo}, ${activePage})}"></header>
+    <main class="main reveal" id="conteudo">
+        <div class="pagehead">
+            <div><div class="eyebrow muted">Bioterra / Cadastros</div><h1 class="mt-2 mb-0" th:text="${titulo}"></h1><p class="muted">O asterisco indica informação obrigatória.</p></div>
+            <a class="btn btn-light" th:href="@{/empreendimentos}">← Voltar à listagem</a>
+        </div>
+        <div class="form-layout">
+            <section class="panel">
+                <h2 class="mb-4" th:text="${empreendimento.id == null ? 'Dados do novo registro' : 'Dados do registro #' + empreendimento.id}"></h2>
+                <form th:object="${empreendimento}" th:action="${empreendimento.id == null} ? @{/empreendimentos} : @{/empreendimentos/{id}(id=${empreendimento.id})}" method="post" autocomplete="off">
+                    <div class="row g-4">
+                        <div class="col-md-6"><label class="form-label" for="nome">Nome <span class="required">*</span></label><input class="form-control" th:errorclass="is-invalid" id="nome" type="text" th:field="*{nome}" maxlength="140" required autofocus><div class="invalid-feedback" th:errors="*{nome}"></div></div>
+                        <div class="col-md-6"><label class="form-label" for="responsavelNome">Nome do responsável <span class="required">*</span></label><input class="form-control" th:errorclass="is-invalid" id="responsavelNome" type="text" th:field="*{responsavelNome}" maxlength="120" required><div class="invalid-feedback" th:errors="*{responsavelNome}"></div></div>
+                        <div class="col-md-6"><label class="form-label" for="responsavelEmail">E-mail do responsável <span class="required">*</span></label><input class="form-control" th:errorclass="is-invalid" id="responsavelEmail" type="email" th:field="*{responsavelEmail}" maxlength="160" autocomplete="email" required><div class="invalid-feedback" th:errors="*{responsavelEmail}"></div></div>
+                        <div class="col-md-6"><label class="form-label" for="responsavelTelefone">Telefone do responsável <span class="required">*</span></label><input class="form-control" th:errorclass="is-invalid" id="responsavelTelefone" type="tel" th:field="*{responsavelTelefone}" maxlength="30" inputmode="tel" placeholder="(00) 00000-0000" required><div class="invalid-feedback" th:errors="*{responsavelTelefone}"></div></div>
+                        <div class="col-md-6"><label class="form-label" for="endereco">Endereço <span class="required">*</span></label><input class="form-control" th:errorclass="is-invalid" id="endereco" type="text" th:field="*{endereco}" maxlength="240" required><div class="invalid-feedback" th:errors="*{endereco}"></div></div>
+                        <div class="col-md-3"><label class="form-label" for="areaVerdeM2">Área verde total (m²)</label><input class="form-control" th:errorclass="is-invalid" id="areaVerdeM2" type="number" th:field="*{areaVerdeM2}" min="0.01" step="0.01"><div class="invalid-feedback" th:errors="*{areaVerdeM2}"></div></div>
+                        <div class="col-md-3"><label class="form-label" for="ativo">Situação</label><select class="form-select" id="ativo" th:field="*{ativo}"><option value="true">Ativo</option><option value="false">Inativo</option></select></div>
+                    </div>
+                    <div class="form-actions"><button class="btn btn-primary" type="submit">Salvar registro</button><a class="btn btn-light" th:href="@{/empreendimentos}">Cancelar</a></div>
+                </form>
+            </section>
+            <aside class="form-aside"><div class="eyebrow mb-3">Contato centralizado</div><h2>Sem cadastro separado de cliente.</h2><p>O empreendimento concentra a identificação da organização e os dados da pessoa responsável.</p><hr><p>A área total é uma referência e não substitui as quantidades executadas nos serviços.</p></aside>
+        </div>
+    </main>
+    <footer th:replace="~{fragments/fragments :: footer}"></footer>
+</div>
+<nav th:replace="~{fragments/fragments :: bottomNav}"></nav>
+</body>
+</html>

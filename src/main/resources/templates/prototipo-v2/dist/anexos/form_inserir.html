@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<!-- CONFIGURAÇÃO: charset suporta acentos; viewport adapta a página ao celular. -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Bioterra — protótipo acadêmico de gestão de serviços, evidências e paisagismo.">
+<title>Inserir anexo técnico | Bioterra</title>
+<link rel="icon" href="../assets/logo-rastroverde.png">
+<link rel="stylesheet" href="../assets/vendor/bootstrap.min.css">
+<link rel="stylesheet" href="../assets/vendor/dataTables.bootstrap5.min.css">
+<link rel="stylesheet" href="../assets/theme.css">
+<link rel="stylesheet" href="../assets/backgrounds.css">
+</head>
+<body>
+<a href="#conteudo" class="skip">Pular para o conteúdo</a>
+<!-- MENU: este trecho repetido poderá virar um fragmento Thymeleaf (th:fragment). -->
+<aside class="sidebar">
+<a class="brand" href="../index.html">
+<img src="../assets/logo-rastroverde.png" alt="RastroVerde — sistema de gestão ambiental">
+</a>
+<nav aria-label="Menu principal">
+<a class="navitem " href="../index.html">
+<span class="navsymbol">⌂</span>Visão geral</a>
+<a class="navitem " href="../campo.html">
+<span class="navsymbol">☀</span>Meu trabalho</a>
+<div class="eyebrow">Operação</div>
+<a class="navitem " href="../ordens-servico/listagem.html">
+<span class="navsymbol" aria-hidden="true">▤</span>Ordens de serviço</a>
+<div class="eyebrow">Documentação</div>
+<a class="navitem " href="../relatorios/listagem.html">
+<span class="navsymbol" aria-hidden="true">▥</span>Relatório de serviços prestados</a>
+<div class="eyebrow">Cadastros</div>
+<a class="navitem " href="../empreendimentos/listagem.html">
+<span class="navsymbol" aria-hidden="true">▥</span>Empreendimentos</a>
+<a class="navitem " href="../contratos/listagem.html">
+<span class="navsymbol" aria-hidden="true">▤</span>Contratos</a>
+<a class="navitem " href="../locais/listagem.html">
+<span class="navsymbol" aria-hidden="true">⌖</span>Locais de trabalho</a>
+<a class="navitem " href="../atividades/listagem.html">
+<span class="navsymbol" aria-hidden="true">♧</span>Atividades</a>
+<div class="eyebrow">Pessoas e acesso</div>
+<a class="navitem " href="../usuarios/listagem.html">
+<span class="navsymbol" aria-hidden="true">♙</span>Usuários</a>
+</nav>
+<div class="sidefoot">Cuidar de cada detalhe.<br>
+<strong>Gunters Tech</strong> · SENAI</div>
+</aside>
+<div class="workspace">
+<header class="topbar">
+<details class="mobile-menu">
+<summary>☰ Menu</summary>
+<nav aria-label="Menu móvel">
+<a class="navitem " href="../index.html">
+<span class="navsymbol">⌂</span>Visão geral</a>
+<a class="navitem " href="../campo.html">
+<span class="navsymbol">☀</span>Meu trabalho</a>
+<div class="eyebrow">Operação</div>
+<a class="navitem " href="../ordens-servico/listagem.html">
+<span class="navsymbol" aria-hidden="true">▤</span>Ordens de serviço</a>
+<div class="eyebrow">Documentação</div>
+<a class="navitem " href="../relatorios/listagem.html">
+<span class="navsymbol" aria-hidden="true">▥</span>Relatório de serviços prestados</a>
+<div class="eyebrow">Cadastros</div>
+<a class="navitem " href="../empreendimentos/listagem.html">
+<span class="navsymbol" aria-hidden="true">▥</span>Empreendimentos</a>
+<a class="navitem " href="../contratos/listagem.html">
+<span class="navsymbol" aria-hidden="true">▤</span>Contratos</a>
+<a class="navitem " href="../locais/listagem.html">
+<span class="navsymbol" aria-hidden="true">⌖</span>Locais de trabalho</a>
+<a class="navitem " href="../atividades/listagem.html">
+<span class="navsymbol" aria-hidden="true">♧</span>Atividades</a>
+<div class="eyebrow">Pessoas e acesso</div>
+<a class="navitem " href="../usuarios/listagem.html">
+<span class="navsymbol" aria-hidden="true">♙</span>Usuários</a>
+</nav>
+</details>
+<a class="mobile-logo" href="../index.html">
+<img src="../assets/logo-rastroverde.png" alt="RastroVerde">
+</a>
+<p class="desktop-label">Gestão de serviços <span class="muted">/ Inserir anexo técnico</span>
+</p>
+<div class="account">
+<span class="badge-soft">Demonstração</span>
+<span class="avatar" aria-hidden="true">HA</span>
+<span class="role">Helena Alves<br>Gestora</span>
+</div>
+</header>
+<!-- CONTEÚDO: Bootstrap usa row e col para organizar a grade responsiva. -->
+<main class="main reveal" id="conteudo">
+<div class="pagehead">
+<div>
+<div class="eyebrow muted">Bioterra / Gestão de serviços</div>
+<h1 class="mt-2 mb-0">Inserir anexo técnico</h1>
+<p class="muted">Preencha os campos. O asterisco indica informação obrigatória.</p>
+</div>
+<a class="btn btn-light" href="listagem.html">← Voltar à listagem</a>
+</div>
+<div class="callout">Ambiente de demonstração: os campos podem ser preenchidos, mas não são enviados nem salvos.</div>
+<div class="form-layout">
+<section class="panel">
+<h2 class="mb-4">Dados do registro</h2>
+<!-- FORMULÁRIO VISUAL: nada é enviado. Nunca habilite gravação sem controller, validação e CSRF no backend. -->
+<form method="dialog" autocomplete="off">
+<div class="row g-4">
+<div class="col-md-6">
+<!-- O for do label corresponde ao id do campo: isso melhora acessibilidade. -->
+<label class="form-label" for="contrato_id">Contrato <span class=required aria-label=obrigatório>*</span>
+</label>
+<select class="form-select" id="contrato_id" name="contrato_id" aria-describedby="ajuda-contrato_id" required>
+<option value="">Selecione uma opção</option>
+<option value="12" >CT-2026-012 · #12</option>
+<option value="11" >CT-2026-011 · #11</option>
+<option value="10" >CT-2026-010 · #10</option>
+</select>
+<div class="form-text" id="ajuda-contrato_id">Contrato que delimita o acesso ao documento.</div>
+</div>
+<div class="col-md-6">
+<!-- O for do label corresponde ao id do campo: isso melhora acessibilidade. -->
+<label class="form-label" for="titulo">Título <span class=required aria-label=obrigatório>*</span>
+</label>
+<input class="form-control" type="text" id="titulo" name="titulo" aria-describedby="ajuda-titulo" value="" required>
+<div class="form-text" id="ajuda-titulo">Título de consulta e apresentação.</div>
+</div>
+<div class="col-md-6">
+<!-- O for do label corresponde ao id do campo: isso melhora acessibilidade. -->
+<label class="form-label" for="tipo">Tipo <span class=required aria-label=obrigatório>*</span>
+</label>
+<select class="form-select" id="tipo" name="tipo" aria-describedby="ajuda-tipo" required>
+<option value="PLANTA">Planta</option>
+<option value="CROQUI">Croqui</option>
+<option value="CRONOGRAMA">Cronograma</option>
+</select>
+<div class="form-text" id="ajuda-tipo">PLANTA, CROQUI ou CRONOGRAMA.</div>
+</div>
+<div class="col-md-6">
+<!-- O for do label corresponde ao id do campo: isso melhora acessibilidade. -->
+<label class="form-label" for="ativo">Cadastro ativo <span class=required aria-label=obrigatório>*</span>
+</label>
+<select class="form-select" id="ativo" name="ativo" aria-describedby="ajuda-ativo">
+<option value="true">Ativo</option>
+<option value="false">Inativo</option>
+</select>
+<div class="form-text" id="ajuda-ativo">Inativação preservando o histórico.</div>
+</div>
+<div class="col-12">
+<div class="upload">
+<!-- O for do label corresponde ao id do campo: isso melhora acessibilidade. -->
+<label class="form-label" for="arquivo">Selecionar documento</label>
+<p class="muted mb-0">Planta, croqui ou cronograma em PDF, JPEG ou PNG.</p>
+<input class="form-control" id="arquivo" type="file" accept=".pdf,image/jpeg,image/png">
+<p class="form-text">Seleção local apenas. Nenhum arquivo é enviado.</p>
+</div>
+</div>
+</div>
+<!-- BOTÕES: type=button evita submissão; disabled sinaliza operação ainda não implementada. -->
+<div class="form-actions">
+<button class="btn btn-primary" type="button" disabled>Salvar registro · em breve</button>
+<a class="btn btn-light" href="listagem.html">Cancelar</a>
+<a class="btn btn-outline-secondary" href="../demonstracao.html">Sobre esta demonstração</a>
+</div>
+</form>
+</section>
+<aside class="form-aside">
+<div class="eyebrow mb-3">Antes de continuar</div>
+<h2>Registro com contexto.</h2>
+<p>Relatórios podem selecionar anexos por N:N sem classe extra. Cada revisão do arquivo cria novo registro; anexos são ordenados por título e id no PDF. Cronograma é apenas documento, sem agenda editável nem cálculo previsto/realizado.</p>
+<hr>
+<p>Identificadores, autoria, datas de auditoria e arquivos protegidos serão controlados pelo servidor, não digitados pela equipe.</p>
+</aside>
+</div>
+</main>
+<footer class="footer">
+<span>Bio Terra · Ambiental e Paisagismo</span>
+<span>Protótipo acadêmico · dados fictícios · nada é salvo</span>
+</footer>
+</div>
+<nav class="bottom-nav" aria-label="Atalhos de campo">
+<a href="../campo.html">
+<span aria-hidden="true">⌂</span>Meu trabalho</a>
+<a href="../ordens-servico/form_inserir.html">
+<span aria-hidden="true">＋</span>Nova OS</a>
+<a href="../ordens-servico/visualizar.html">
+<span aria-hidden="true">＋</span>Serviço</a>
+<a href="../ordens-servico/listagem.html">
+<span aria-hidden="true">▤</span>Serviços</a>
+</nav>
+</body>
+</html>

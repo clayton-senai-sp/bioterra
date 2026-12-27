@@ -1,0 +1,278 @@
+
+<!doctype html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments/fragments :: head(${titulo})}"></head>
+
+<body>
+
+<a href="#conteudo" class="skip">Pular para o conteúdo</a>
+
+<aside th:replace="~{fragments/fragments :: sidebar(${activePage})}"></aside>
+
+<div class="workspace">
+
+    <header th:replace="~{fragments/fragments :: topbar(${titulo}, ${activePage})}"></header>
+
+    <main class="main reveal" id="conteudo">
+
+        <div class="pagehead">
+            <div>
+                <div class="eyebrow muted">Bioterra / Cadastros</div>
+                <h1 class="mt-2 mb-0" th:text="${titulo}"></h1>
+                <p class="muted">O asterisco indica informação obrigatória.</p>
+            </div>
+
+            <a class="btn btn-light" th:href="@{/locais}">
+                ← Voltar à listagem
+            </a>
+        </div>
+
+        <div class="form-layout">
+
+            <section class="panel">
+
+                <h2 class="mb-4"
+                    th:text="${local.id == null
+                        ? 'Dados do novo registro'
+                        : 'Dados do registro #' + local.id}">
+                </h2>
+
+                <form
+                        th:object="${local}"
+                        th:action="${local.id == null}
+                        ? @{/locais}
+                        : @{/locais/{id}(id=${local.id})}"
+                        method="post"
+                        autocomplete="off">
+
+                    <div class="row g-4">
+
+                        <!-- Empreendimento -->
+                        <div class="col-md-6">
+                            <label class="form-label" for="empreendimento">
+                                Empreendimento <span class="required">*</span>
+                            </label>
+
+                            <select
+                                    class="form-select"
+                                    th:errorclass="is-invalid"
+                                    id="empreendimento"
+                                    th:field="*{empreendimento}"
+                                    required>
+
+                                <option value="">Selecione uma opção</option>
+
+                                <option
+                                        th:each="item : ${empreendimentos}"
+                                        th:value="${item.id}"
+                                        th:text="${item.nome + ' · #' + item.id}">
+                                </option>
+
+                            </select>
+
+                            <div class="invalid-feedback"
+                                 th:errors="*{empreendimento}">
+                            </div>
+                        </div>
+
+                        <!-- Código -->
+                        <div class="col-md-6">
+                            <label class="form-label" for="codigo">
+                                Código <span class="required">*</span>
+                            </label>
+
+                            <input
+                                    class="form-control"
+                                    th:errorclass="is-invalid"
+                                    id="codigo"
+                                    type="text"
+                                    th:field="*{codigo}"
+                                    maxlength="40"
+                                    placeholder="Ex.: ENT-01"
+                                    required>
+
+                            <div class="invalid-feedback"
+                                 th:errors="*{codigo}">
+                            </div>
+
+                            <div class="form-text">
+                                Único dentro do empreendimento selecionado.
+                            </div>
+                        </div>
+
+                        <!-- Nome do local -->
+                        <div class="col-md-6">
+                            <label class="form-label" for="nome">
+                                Nome do local <span class="required">*</span>
+                            </label>
+
+                            <input
+                                    class="form-control"
+                                    th:errorclass="is-invalid"
+                                    id="nome"
+                                    type="text"
+                                    th:field="*{nome}"
+                                    maxlength="140"
+                                    placeholder="Ex.: Canteiro da entrada"
+                                    required>
+
+                            <div class="invalid-feedback"
+                                 th:errors="*{nome}">
+                            </div>
+                        </div>
+
+                        <!-- Situação -->
+                        <div class="col-md-6">
+                            <label class="form-label" for="ativo">
+                                Situação
+                            </label>
+
+                            <select
+                                    class="form-select"
+                                    id="ativo"
+                                    th:field="*{ativo}">
+
+                                <option value="true">Ativo</option>
+                                <option value="false">Inativo</option>
+
+                            </select>
+                        </div>
+
+                        <!-- Seção de endereço -->
+                        <div class="col-12 endereco-section">
+                            <h3>Endereço do local</h3>
+                        </div>
+
+                        <!-- Cidade -->
+                        <div class="col-md-6">
+                            <label class="form-label" for="cidade">
+                                Cidade
+                            </label>
+
+                            <input
+                                    class="form-control"
+                                    th:errorclass="is-invalid"
+                                    id="cidade"
+                                    type="text"
+                                    th:field="*{cidade}"
+                                    maxlength="100"
+                                    placeholder="Ex.: São Paulo">
+
+                            <div class="invalid-feedback"
+                                 th:errors="*{cidade}">
+                            </div>
+                        </div>
+
+                        <!-- Rua -->
+                        <div class="col-md-6">
+                            <label class="form-label" for="rua">
+                                Rua
+                            </label>
+
+                            <input
+                                    class="form-control"
+                                    th:errorclass="is-invalid"
+                                    id="rua"
+                                    type="text"
+                                    th:field="*{rua}"
+                                    maxlength="150"
+                                    placeholder="Ex.: Rua das Palmeiras">
+
+                            <div class="invalid-feedback"
+                                 th:errors="*{rua}">
+                            </div>
+                        </div>
+
+                        <!-- Bairro -->
+                        <div class="col-md-6">
+                            <label class="form-label" for="bairro">
+                                Bairro
+                            </label>
+
+                            <input
+                                    class="form-control"
+                                    th:errorclass="is-invalid"
+                                    id="bairro"
+                                    type="text"
+                                    th:field="*{bairro}"
+                                    maxlength="100"
+                                    placeholder="Ex.: Centro">
+
+                            <div class="invalid-feedback"
+                                 th:errors="*{bairro}">
+                            </div>
+                        </div>
+
+                        <!-- Número -->
+                        <div class="col-md-6">
+                            <label class="form-label" for="numero">
+                                Número
+                            </label>
+
+                            <input
+                                    class="form-control"
+                                    th:errorclass="is-invalid"
+                                    id="numero"
+                                    type="text"
+                                    th:field="*{numero}"
+                                    maxlength="20"
+                                    placeholder="Ex.: 125 ou S/N">
+
+                            <div class="invalid-feedback"
+                                 th:errors="*{numero}">
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Ações do formulário -->
+                    <div class="form-actions">
+
+                        <button class="btn btn-primary" type="submit">
+                            Salvar registro
+                        </button>
+
+                        <a class="btn btn-light" th:href="@{/locais}">
+                            Cancelar
+                        </a>
+
+                    </div>
+
+                </form>
+
+            </section>
+
+            <!-- Painel lateral -->
+            <aside class="form-aside">
+
+                <div class="eyebrow mb-3">Uso nas ordens</div>
+
+                <h2>Todo serviço acontece em um local.</h2>
+
+                <p>
+                    Cada item da ordem de serviço apontará para um local
+                    deste cadastro.
+                </p>
+
+                <hr>
+
+                <p>
+                    Para serviços que abrangem todo o empreendimento,
+                    cadastre um local chamado <strong>Área geral</strong>.
+                </p>
+
+            </aside>
+
+        </div>
+
+    </main>
+
+    <footer th:replace="~{fragments/fragments :: footer}"></footer>
+
+</div>
+
+<nav th:replace="~{fragments/fragments :: bottomNav}"></nav>
+
+</body>
+</html>

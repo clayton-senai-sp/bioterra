@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Acesso ao protótipo acadêmico da Spring Ambiental e Paisagismo.">
+<title>Entrar | Spring</title>
+<link rel="icon" href="assets/logoso.png">
+<link rel="stylesheet" href="assets/vendor/bootstrap.min.css">
+<link rel="stylesheet" href="assets/theme.css?v=login-1">
+<link rel="stylesheet" href="assets/backgrounds.css?v=login-1">
+</head>
+<body class="login-body">
+<a href="#conteudo" class="skip">Pular para o conteúdo</a>
+<main class="login-page reveal" id="conteudo">
+  <!-- Lado visual: mantém a identidade ambiental e valoriza o trabalho feminino. -->
+  <section class="login-visual" aria-label="Spring Ambiental e Paisagismo">
+    <div class="login-brand"><img src="assets/logonome.png" alt="Spring — sistema de gestão ambiental"></div>
+    <div class="login-copy">
+      <div class="eyebrow">Ambiental e paisagismo</div>
+      <h1>Cuidar da paisagem.<br>Registrar cada detalhe.</h1>
+      <p>Uma rotina mais simples para quem trabalha no campo e para quem acompanha os serviços.</p>
+    </div>
+    <p class="login-credit">Protótipo acadêmico · Gunters Tech · SENAI</p>
+  </section>
+  <section class="login-panel" aria-labelledby="titulo-login">
+    <div class="login-card">
+      <div class="eyebrow text-success mb-2">Bem-vinda</div>
+      <h2 id="titulo-login">Entre para continuar</h2>
+      <p class="muted mb-4">Use seu e-mail e senha de trabalho.</p>
+      <!-- PROTÓTIPO: os botões simulam perfis sem salvar dados. No Spring Boot,
+           o backend autenticará a pessoa e escolherá a página correta. -->
+      <form action="campo.html" method="get">
+        <div class="mb-3">
+          <label class="form-label" for="email">E-mail</label>
+          <input class="form-control" id="email" name="email" type="email" autocomplete="username" placeholder="nome@bioterra.com.br" required>
+        </div>
+        <div class="mb-3">
+          <div class="d-flex justify-content-between gap-3">
+            <label class="form-label" for="senha">Senha</label>
+            <a class="login-help" href="#ajuda">Esqueci minha senha</a>
+          </div>
+          <input class="form-control" id="senha" name="senha" type="password" autocomplete="current-password" placeholder="Digite sua senha" required>
+        </div>
+        <div class="form-check mb-3">
+          <input class="form-check-input" id="lembrar" name="lembrar" type="checkbox">
+          <label class="form-check-label" for="lembrar">Lembrar meu acesso neste aparelho</label>
+        </div>
+        <button class="btn btn-primary w-100 login-enter" type="submit">Entrar como trabalhadora</button>
+        <button class="btn btn-outline-secondary w-100 mt-2" type="submit" formaction="index.html">Entrar como gestora</button>
+      </form>
+      <div class="login-demo" id="ajuda"><strong>Demonstração.</strong> Nenhum dado é enviado ou armazenado. Os dois acessos servem apenas para apresentar os fluxos.</div>
+    </div>
+  </section>
+</main>
+<script src="https://mcp.figma.com/mcp/html-to-design/capture.js" async></script>
+</body>
+</html>

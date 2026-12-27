@@ -1,0 +1,368 @@
+
+<!doctype html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments/fragments :: head('Consultar ordem de serviço')}"></head>
+
+<body>
+<a href="#conteudo" class="skip">Pular para o conteúdo</a>
+
+<aside th:replace="~{fragments/fragments :: sidebar(${activePage})}"></aside>
+
+<div class="workspace">
+
+    <header th:replace="~{fragments/fragments :: topbar('Consultar ordem de serviço', ${activePage})}"></header>
+
+    <main class="main reveal" id="conteudo">
+
+        <div class="pagehead">
+            <div>
+                <div class="eyebrow muted">Bioterra / Gestão de serviços</div>
+                <h1 class="mt-2 mb-0"
+                    th:text="${'Ordem de serviço #' + ordem.id}"></h1>
+            </div>
+
+            <div>
+                <a class="btn btn-light" th:href="@{/ordens-servico}">
+                    ← Voltar
+                </a>
+
+                <a class="btn btn-primary"
+                   th:if="${ordem.editavel}"
+                   th:href="@{/ordens-servico/{id}/editar(id=${ordem.id})}">
+                    Alterar
+                </a>
+            </div>
+        </div>
+
+
+        <!-- Mensagens de sucesso e erro -->
+        <div th:if="${mensagem != null}"
+             class="alert alert-success alert-dismissible fade show"
+             role="status"
+             aria-live="polite">
+            <span th:text="${mensagem}"></span>
+            <button type="button"
+                    class="btn-close"
+                    data-bs-dismiss="alert"
+                    aria-label="Fechar"></button>
+        </div>
+
+        <div th:if="${mensagemErro != null}"
+             class="alert alert-danger alert-dismissible fade show"
+             role="alert"
+             aria-live="assertive">
+            <span th:text="${mensagemErro}"></span>
+            <button type="button"
+                    class="btn-close"
+                    data-bs-dismiss="alert"
+                    aria-label="Fechar"></button>
+        </div>
+
+
+        <!-- Dados da ordem -->
+        <section class="panel">
+
+            <span class="eyebrow muted"
+                  th:text="${ordem.contrato.numero}"></span>
+
+            <h2 class="mt-2"
+                th:text="${ordem.contrato.empreendimento.nome}"></h2>
+
+            <span class="badge-soft"
+                  th:text="${ordem.situacao.descricao}"></span>
+
+            <hr>
+
+            <div class="row g-4">
+
+                <div class="col-md-4">
+                    <strong>Data do serviço</strong>
+                    <p th:text="${#temporals.format(ordem.dataExecucao, 'dd/MM/yyyy')}"></p>
+                </div>
+
+                <div class="col-md-4">
+                    <strong>Operador responsável</strong>
+                    <p th:text="${ordem.operador.nome}"></p>
+                </div>
+
+                <div class="col-md-4">
+                    <strong>Aberta em</strong>
+                    <p th:text="${#temporals.format(ordem.abertaEmLocal, 'dd/MM/yyyy HH:mm')}"></p>
+                </div>
+
+                <div class="col-md-4"
+                     th:if="${ordem.finalizadaEmLocal != null}">
+                    <strong>Enviada para aprovação em</strong>
+                    <p th:text="${#temporals.format(ordem.finalizadaEmLocal, 'dd/MM/yyyy HH:mm')}"></p>
+                </div>
+
+                <div class="col-md-4"
+                     th:if="${ordem.revisadaPor != null}">
+                    <strong>Revisada por</strong>
+                    <p th:text="${ordem.revisadaPor.nome}"></p>
+                </div>
+
+                <div class="col-md-4"
+                     th:if="${ordem.revisadaEmLocal != null}">
+                    <strong>Revisada em</strong>
+                    <p th:text="${#temporals.format(ordem.revisadaEmLocal, 'dd/MM/yyyy HH:mm')}"></p>
+                </div>
+
+                <div class="col-12">
+                    <strong>Observações</strong>
+                    <p class="mt-2"
+                       style="white-space: pre-line"
+                       th:text="${ordem.observacao == null ? 'Nenhuma observação informada.' : ordem.observacao}"></p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Serviços realizados -->
+        <section class="panel">
+
+            <div class="panel-head">
+                <div>
+                    <span class="eyebrow muted">Execução</span>
+                    <h2 class="mt-2 mb-0">Serviços realizados</h2>
+                </div>
+
+                <a class="btn btn-primary"
+                   th:if="${ordem.editavel}"
+                   th:href="@{/itens-os/novo(ordemId=${ordem.id})}">
+                    ＋ Adicionar serviço
+                </a>
+            </div>
+
+            <div class="table-wrap mobile-card-wrap"
+                 th:unless="${#lists.isEmpty(itens)}">
+
+                <table class="table mobile-detail-table">
+                    <caption class="visually-hidden">
+                        Serviços realizados nesta ordem
+                    </caption>
+
+                    <thead>
+                    <tr>
+                        <th>Atividade</th>
+                        <th>Local</th>
+                        <th>Quantidade</th>
+                        <th>Resultado</th>
+                        <th>Ações</th>
+                    </tr>
+                    </thead>
+
+                    <tbody>
+                    <tr th:each="item : ${itens}">
+
+                        <td data-label="Atividade"
+                            th:text="${item.atividade.nome}"></td>
+
+                        <td data-label="Local"
+                            th:text="${item.local.nome}"></td>
+
+                        <td data-label="Quantidade"
+                            th:text="${item.quantidade == null ? 'Não informada' : item.quantidade.toPlainString() + ' ' + item.unidade}"></td>
+
+                        <td data-label="Resultado">
+                            <span class="badge-soft"
+                                  th:text="${item.situacaoExecucao.descricao}"></span>
+                        </td>
+
+                        <td data-label="Ações">
+
+                            <a class="btn btn-primary"
+                               th:if="${ordem.editavel}"
+                               th:href="@{/itens-os/{id}/registro(id=${item.id})}">
+                                Registrar fotos
+                            </a>
+
+                            <a class="btn btn-light"
+                               th:href="@{/itens-os/{id}(id=${item.id})}">
+                                Consultar
+                            </a>
+
+                            <a class="btn btn-light"
+                               th:if="${ordem.editavel and !ehOperador}"
+                               th:href="@{/itens-os/{id}/editar(id=${item.id})}">
+                                Alterar
+                            </a>
+
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p class="muted mb-0"
+               th:if="${#lists.isEmpty(itens)}">
+                Nenhum serviço realizado foi registrado nesta ordem.
+            </p>
+
+        </section>
+
+        <!-- Ações da ordem -->
+        <section class="panel"
+                 th:if="${ordem.editavel or ordem.aguardandoRevisao}">
+
+            <div class="panel-head">
+                <div>
+                    <span class="eyebrow muted">Fluxo</span>
+                    <h2 class="mt-2 mb-0">Ações da ordem</h2>
+                </div>
+            </div>
+
+            <!-- Finalizar e enviar para aprovação -->
+            <div th:if="${ordem.editavel}">
+
+                <p class="muted">
+                    Para enviar a ordem para aprovação, registre pelo menos
+                    um serviço realizado e adicione uma foto para cada serviço.
+                </p>
+
+                <form th:action="@{/ordens-servico/{id}/finalizar(id=${ordem.id})}"
+                      method="post"
+                      onsubmit="const botao = this.querySelector('button[type=submit]'); if (botao) { botao.disabled = true; botao.textContent = 'Enviando...'; }">
+
+                    <button class="btn btn-primary" type="submit">
+                        Finalizar e enviar para aprovação
+                    </button>
+
+                </form>
+
+                <details class="mt-4">
+                    <summary>Cancelar esta ordem</summary>
+
+                    <form class="mt-3"
+                          th:action="@{/ordens-servico/{id}/cancelar(id=${ordem.id})}"
+                          method="post">
+
+                        <label class="form-label" for="motivo-cancelamento">
+                            Motivo <span class="required">*</span>
+                        </label>
+
+                        <textarea class="form-control"
+                                  id="motivo-cancelamento"
+                                  name="motivo"
+                                  maxlength="500"
+                                  rows="3"
+                                  required></textarea>
+
+                        <button class="btn btn-outline-secondary mt-3"
+                                type="submit">
+                            Confirmar cancelamento
+                        </button>
+
+                    </form>
+                </details>
+
+            </div>
+
+            <!-- Aprovação pela gestão -->
+            <div th:if="${ordem.aguardandoRevisao and ehGestao}">
+
+                <p class="muted">
+                    Escolha o responsável pela revisão. A aprovação também
+                    aprova as fotos desta ordem.
+                </p>
+
+                <form th:action="@{/ordens-servico/{id}/aprovar(id=${ordem.id})}"
+                      method="post"
+                      class="row g-3 align-items-end">
+
+                    <div class="col-md-8">
+                        <label class="form-label" for="revisor-aprovacao">
+                            Revisor <span class="required">*</span>
+                        </label>
+
+                        <select class="form-select"
+                                id="revisor-aprovacao"
+                                name="revisorId"
+                                required>
+
+                            <option value="">Selecione</option>
+
+                            <option th:each="revisor : ${revisores}"
+                                    th:value="${revisor.id}"
+                                    th:text="${revisor.nome + ' · ' + revisor.perfil.descricao}">
+                            </option>
+
+                        </select>
+                    </div>
+
+                    <div class="col-md-4">
+                        <button class="btn btn-primary" type="submit">
+                            Aprovar ordem
+                        </button>
+                    </div>
+
+                </form>
+
+                <details class="mt-4">
+                    <summary>Devolver para correção</summary>
+
+                    <form class="row g-3 mt-1"
+                          th:action="@{/ordens-servico/{id}/devolver(id=${ordem.id})}"
+                          method="post">
+
+                        <div class="col-md-6">
+                            <label class="form-label" for="revisor-devolucao">
+                                Revisor <span class="required">*</span>
+                            </label>
+
+                            <select class="form-select"
+                                    id="revisor-devolucao"
+                                    name="revisorId"
+                                    required>
+
+                                <option value="">Selecione</option>
+
+                                <option th:each="revisor : ${revisores}"
+                                        th:value="${revisor.id}"
+                                        th:text="${revisor.nome}">
+                                </option>
+
+                            </select>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label" for="motivo-devolucao">
+                                Motivo <span class="required">*</span>
+                            </label>
+
+                            <textarea class="form-control"
+                                      id="motivo-devolucao"
+                                      name="motivo"
+                                      maxlength="500"
+                                      rows="3"
+                                      required></textarea>
+                        </div>
+
+                        <div class="col-12">
+                            <button class="btn btn-outline-secondary" type="submit">
+                                Devolver ordem
+                            </button>
+                        </div>
+
+                    </form>
+                </details>
+
+            </div>
+
+            <p class="muted mb-0"
+               th:if="${ordem.aguardandoRevisao and !ehGestao}">
+                A ordem foi enviada e aguarda revisão da gestão.
+            </p>
+
+        </section>
+
+    </main>
+
+    <footer th:replace="~{fragments/fragments :: footer}"></footer>
+</div>
+
+<nav th:replace="~{fragments/fragments :: bottomNav}"></nav>
+
+</body>
+</html>

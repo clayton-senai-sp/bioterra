@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/fragments :: head('Acesso')}"></head>
+<body class="login-body">
+<a href="#conteudo" class="skip">Pular para o conteúdo</a>
+<main class="login-page reveal" id="conteudo">
+  <!-- Lado visual: mantém a identidade ambiental e valoriza o trabalho feminino. -->
+  <section class="login-visual" aria-label="Spring Ambiental e Paisagismo">
+    <div class="login-brand"><img src="assets/logonome.png" alt="Spring — sistema de gestão ambiental"></div>
+    <div class="login-copy">
+      <div class="eyebrow">Ambiental e paisagismo</div>
+      <h1>Cuidar da paisagem.<br>Registrar cada detalhe.</h1>
+      <p>Uma rotina mais simples para quem trabalha no campo e para quem acompanha os serviços.</p>
+    </div>
+    <p class="login-credit">Protótipo acadêmico · Gunters Tech · SENAI</p>
+  </section>
+  <section class="login-panel" aria-labelledby="titulo-login">
+    <div class="login-card">
+      <div class="eyebrow text-success mb-2">Bem-vinda</div>
+      <h2 id="titulo-login">Entre para continuar</h2>
+      <p class="muted mb-4">Use seu login e senha de trabalho.</p>
+      <div class="callout" th:if="${param.erro}">Login ou senha inválidos, ou usuário inativo.</div>
+      <div class="callout" th:if="${param.saiu}">Seu acesso foi encerrado com segurança.</div>
+      <form th:action="@{/login}" method="post">
+        <div class="mb-3">
+          <label class="form-label" for="login">Login</label>
+          <input class="form-control" id="login" name="login" type="text" autocomplete="username" autofocus required>
+        </div>
+        <div class="mb-3">
+          <div class="d-flex justify-content-between gap-3">
+            <label class="form-label" for="senha">Senha</label>
+            <a class="login-help" href="#ajuda">Esqueci minha senha</a>
+          </div>
+          <input class="form-control" id="senha" name="senha" type="password" autocomplete="current-password" placeholder="Digite sua senha" required>
+        </div>
+        <button class="btn btn-primary w-100 login-enter" type="submit">Entrar</button>
+      </form>
+      <div class="login-demo" id="ajuda"><strong>Precisa de ajuda?</strong> Solicite ao administrador a redefinição da senha.</div>
+    </div>
+  </section>
+</main>
+</body>
+</html>

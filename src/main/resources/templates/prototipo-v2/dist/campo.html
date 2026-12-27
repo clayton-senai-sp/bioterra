@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Área simples da trabalhadora para registrar fotos de antes e depois.">
+<title>Registrar fotos do serviço | Spring</title>
+<link rel="icon" href="assets/logoso.png">
+<link rel="stylesheet" href="assets/vendor/bootstrap.min.css">
+<link rel="stylesheet" href="assets/theme.css?v=login-1">
+<link rel="stylesheet" href="assets/backgrounds.css?v=login-1">
+</head>
+<body class="worker-body">
+<a href="#conteudo" class="skip">Pular para o conteúdo</a>
+<header class="worker-topbar">
+  <img src="assets/logoso.png" alt="Spring — sistema de gestão ambiental">
+  <div><strong>Olá, Marina</strong><span>Seu serviço de hoje</span></div>
+  <a href="login.html">Sair</a>
+</header>
+<main class="worker-simple reveal" id="conteudo">
+  <section class="worker-service">
+    <div class="eyebrow">OS 012 · Em andamento</div>
+    <h1>Canteiro da entrada</h1>
+    <p>Unidade Horizonte · Manutenção de canteiros</p>
+  </section>
+  <section class="worker-instruction" aria-labelledby="titulo-fotos">
+    <span class="worker-step" aria-hidden="true">✓</span>
+    <div><h2 id="titulo-fotos">O que você quer registrar?</h2><p>Toque em um dos botões abaixo. A câmera do aparelho será aberta.</p></div>
+  </section>
+  <!-- INTERFACE DE CAMPO: áreas grandes, pouco texto e linguagem direta facilitam o uso no celular. -->
+  <div class="worker-photo-grid">
+    <section class="worker-photo-card before-card">
+      <span class="photo-symbol" aria-hidden="true">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M4 7.5h3l1.4-2h7.2l1.4 2h3v11H4v-11Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+          <circle cx="12" cy="13" r="3.2" stroke="currentColor" stroke-width="2"/>
+        </svg>
+      </span>
+      <div><div class="eyebrow">Primeiro registro</div><h2>Foto de antes</h2><p>Mostre como o local está antes de começar.</p></div>
+      <label class="btn worker-camera camera-before" for="foto-antes">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M4 7.5h3l1.4-2h7.2l1.4 2h3v11H4v-11Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.2" stroke="currentColor" stroke-width="2"/></svg>
+        Tirar foto de antes
+      </label>
+      <input class="visually-hidden" id="foto-antes" type="file" accept="image/jpeg,image/png" capture="environment" aria-label="Tirar foto de antes do serviço">
+    </section>
+    <section class="worker-photo-card after-card">
+      <span class="photo-symbol" aria-hidden="true">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="3.5" y="4.5" width="17" height="15" rx="2" stroke="currentColor" stroke-width="2"/>
+          <path d="m7 15 3-3 2.3 2.3L15 11.5l3 3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="m15.5 7.5 1.2 1.2 2.2-2.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </span>
+      <div><div class="eyebrow">Registro final</div><h2>Foto de depois</h2><p>Mostre como o local ficou ao terminar.</p></div>
+      <label class="btn worker-camera camera-after" for="foto-depois">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><rect x="3.5" y="4.5" width="17" height="15" rx="2" stroke="currentColor" stroke-width="2"/><path d="m7 15 3-3 2.3 2.3L15 11.5l3 3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="m15.5 7.5 1.2 1.2 2.2-2.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Tirar foto de depois
+      </label>
+      <input class="visually-hidden" id="foto-depois" type="file" accept="image/jpeg,image/png" capture="environment" aria-label="Tirar foto de depois do serviço">
+    </section>
+  </div>
+  <p class="worker-demo"><strong>Como funciona:</strong> no celular, o navegador abre a câmera traseira. Neste protótipo nenhuma foto é enviada ou salva.</p>
+</main>
+<script src="https://mcp.figma.com/mcp/html-to-design/capture.js" async></script>
+</body>
+</html>

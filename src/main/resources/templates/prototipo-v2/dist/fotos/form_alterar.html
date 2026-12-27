@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<!-- CONFIGURAÇÃO: charset suporta acentos; viewport adapta a página ao celular. -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Spring — protótipo acadêmico de gestão de serviços, evidências e paisagismo.">
+<title>Alterar foto de campo | Spring</title>
+<link rel="icon" href="../assets/logoso.png">
+<link rel="stylesheet" href="../assets/vendor/bootstrap.min.css">
+<link rel="stylesheet" href="../assets/vendor/dataTables.bootstrap5.min.css">
+<link rel="stylesheet" href="../assets/theme.css">
+<link rel="stylesheet" href="../assets/backgrounds.css">
+</head>
+<body>
+<a href="#conteudo" class="skip">Pular para o conteúdo</a>
+<!-- MENU: este trecho repetido poderá virar um fragmento Thymeleaf (th:fragment). -->
+<aside class="sidebar">
+<a class="brand" href="../index.html">
+<img src="../assets/logoso.png" alt="Spring — sistema de gestão ambiental">
+</a>
+<nav aria-label="Menu principal">
+<a class="navitem " href="../index.html">
+<span class="navsymbol">⌂</span>Visão geral</a>
+<a class="navitem active" href="../campo.html">
+<span class="navsymbol">☀</span>Meu trabalho</a>
+<div class="eyebrow">Operação</div>
+<a class="navitem " href="../ordens-servico/listagem.html">
+<span class="navsymbol" aria-hidden="true">▤</span>Ordens de serviço</a>
+<div class="eyebrow">Documentação</div>
+<a class="navitem " href="../relatorios/listagem.html">
+<span class="navsymbol" aria-hidden="true">▥</span>Relatório de serviços prestados</a>
+<div class="eyebrow">Cadastros</div>
+<a class="navitem " href="../empreendimentos/listagem.html">
+<span class="navsymbol" aria-hidden="true">▥</span>Empreendimentos</a>
+<a class="navitem " href="../contratos/listagem.html">
+<span class="navsymbol" aria-hidden="true">▤</span>Contratos</a>
+<a class="navitem " href="../locais/listagem.html">
+<span class="navsymbol" aria-hidden="true">⌖</span>Locais de trabalho</a>
+<a class="navitem " href="../atividades/listagem.html">
+<span class="navsymbol" aria-hidden="true">♧</span>Atividades</a>
+<div class="eyebrow">Pessoas e acesso</div>
+<a class="navitem " href="../usuarios/listagem.html">
+<span class="navsymbol" aria-hidden="true">♙</span>Usuários</a>
+</nav>
+<div class="sidefoot">Cuidar de cada detalhe.<br>
+<strong>Gunters Tech</strong> · SENAI</div>
+</aside>
+<div class="workspace">
+<header class="topbar">
+<details class="mobile-menu">
+<summary>☰ Menu</summary>
+<nav aria-label="Menu móvel">
+<a class="navitem " href="../index.html">
+<span class="navsymbol">⌂</span>Visão geral</a>
+<a class="navitem active" href="../campo.html">
+<span class="navsymbol">☀</span>Meu trabalho</a>
+<div class="eyebrow">Operação</div>
+<a class="navitem " href="../ordens-servico/listagem.html">
+<span class="navsymbol" aria-hidden="true">▤</span>Ordens de serviço</a>
+<div class="eyebrow">Documentação</div>
+<a class="navitem " href="../relatorios/listagem.html">
+<span class="navsymbol" aria-hidden="true">▥</span>Relatório de serviços prestados</a>
+<div class="eyebrow">Cadastros</div>
+<a class="navitem " href="../empreendimentos/listagem.html">
+<span class="navsymbol" aria-hidden="true">▥</span>Empreendimentos</a>
+<a class="navitem " href="../contratos/listagem.html">
+<span class="navsymbol" aria-hidden="true">▤</span>Contratos</a>
+<a class="navitem " href="../locais/listagem.html">
+<span class="navsymbol" aria-hidden="true">⌖</span>Locais de trabalho</a>
+<a class="navitem " href="../atividades/listagem.html">
+<span class="navsymbol" aria-hidden="true">♧</span>Atividades</a>
+<div class="eyebrow">Pessoas e acesso</div>
+<a class="navitem " href="../usuarios/listagem.html">
+<span class="navsymbol" aria-hidden="true">♙</span>Usuários</a>
+</nav>
+</details>
+<a class="mobile-logo" href="../index.html">
+<img src="../assets/logoso.png" alt="Spring">
+</a>
+<p class="desktop-label">Gestão de serviços <span class="muted">/ Alterar foto de campo</span>
+</p>
+<div class="account">
+<span class="badge-soft">Demonstração</span>
+<span class="avatar" aria-hidden="true">MC</span>
+<span class="role">Marina Costa<br>Operadora</span>
+</div>
+</header>
+<!-- CONTEÚDO: Bootstrap usa row e col para organizar a grade responsiva. -->
+<main class="main reveal" id="conteudo">
+<div class="pagehead">
+<div>
+<div class="eyebrow muted">Spring / Gestão de serviços</div>
+<h1 class="mt-2 mb-0">Alterar foto de campo</h1>
+<p class="muted">Preencha os campos. O asterisco indica informação obrigatória.</p>
+</div>
+<a class="btn btn-light" href="listagem.html">← Voltar à listagem</a>
+</div>
+<div class="callout">Ambiente de demonstração: os campos podem ser preenchidos, mas não são enviados nem salvos.</div>
+<div class="form-layout">
+<section class="panel">
+<h2 class="mb-4">Dados do registro #12</h2>
+<!-- FORMULÁRIO VISUAL: nada é enviado. Nunca habilite gravação sem controller, validação e CSRF no backend. -->
+<form method="dialog" autocomplete="off">
+<div class="row g-4">
+<div class="col-md-6">
+<!-- O for do label corresponde ao id do campo: isso melhora acessibilidade. -->
+<label class="form-label" for="item_os_id">Serviço realizado <span class=required aria-label=obrigatório>*</span>
+</label>
+<select class="form-select" id="item_os_id" name="item_os_id" aria-describedby="ajuda-item_os_id" required>
+<option value="">Selecione uma opção</option>
+<option value="12" selected>Manutenção de canteiros · #12</option>
+<option value="11" >Roçada de gramado · #11</option>
+<option value="10" >Poda de arbustos · #10</option>
+</select>
+<div class="form-text" id="ajuda-item_os_id">Item ao qual a evidência pertence.</div>
+</div>
+<div class="col-md-6">
+<!-- O for do label corresponde ao id do campo: isso melhora acessibilidade. -->
+<label class="form-label" for="tipo">Tipo <span class=required aria-label=obrigatório>*</span>
+</label>
+<select class="form-select" id="tipo" name="tipo" aria-describedby="ajuda-tipo" required>
+<option value="ANTES">Antes</option>
+<option value="DEPOIS">Depois</option>
+<option value="GERAL">Geral</option>
+</select>
+<div class="form-text" id="ajuda-tipo">ANTES, DEPOIS ou GERAL.</div>
+</div>
+<div class="col-md-12">
+<!-- O for do label corresponde ao id do campo: isso melhora acessibilidade. -->
+<label class="form-label" for="legenda">Legenda (opcional)</label>
+<textarea class="form-control" rows="3" id="legenda" name="legenda" aria-describedby="ajuda-legenda">Vista geral do canteiro da entrada.</textarea>
+<div class="form-text" id="ajuda-legenda">Descrição original da evidência.</div>
+</div>
+<div class="col-12">
+<div class="upload">
+<!-- O for do label corresponde ao id do campo: isso melhora acessibilidade. -->
+<label class="form-label" for="arquivo">Escolher foto ou abrir câmera</label>
+<p class="muted mb-0">JPEG ou PNG. Uma foto por registro; câmera conforme suporte do aparelho.</p>
+<input class="form-control" id="arquivo" type="file" accept="image/jpeg,image/png">
+<p class="form-text">Seleção local apenas. Nenhum arquivo é enviado.</p>
+</div>
+</div>
+<div class="col-12">
+<details>
+<summary>Informar a data da foto (opcional)</summary>
+<div class="row g-4 mt-1">
+<div class="col-md-6">
+<!-- O for do label corresponde ao id do campo: isso melhora acessibilidade. -->
+<label class="form-label" for="capturada_em">Data e hora da foto (opcional)</label>
+<input class="form-control" type="datetime-local" id="capturada_em" name="capturada_em" aria-describedby="ajuda-capturada_em" value="">
+<div class="form-text" id="ajuda-capturada_em">Instante de captura quando conhecido.</div>
+</div>
+<div class="col-md-6">
+<!-- O for do label corresponde ao id do campo: isso melhora acessibilidade. -->
+<label class="form-label" for="origem_data_captura">Origem da data da foto (opcional)</label>
+<input class="form-control" type="text" id="origem_data_captura" name="origem_data_captura" aria-describedby="ajuda-origem_data_captura" value="">
+<div class="form-text" id="ajuda-origem_data_captura">Arquivo, dispositivo ou declaração; não confundir com envio.</div>
+</div>
+</div>
+</details>
+<p class="form-text">A foto começará como pendente de revisão. Não é necessário informar localização geográfica.</p>
+</div>
+</div>
+<!-- BOTÕES: type=button evita submissão; disabled sinaliza operação ainda não implementada. -->
+<div class="form-actions">
+<button class="btn btn-primary" type="button" disabled>Salvar alterações · em breve</button>
+<a class="btn btn-light" href="listagem.html">Cancelar</a>
+<a class="btn btn-outline-secondary" href="../demonstracao.html">Sobre esta demonstração</a>
+</div>
+</form>
+<details class="mt-4">
+<summary>Inativação e preservação do histórico</summary>
+<p class="mt-3 muted">Cadastros são inativados; registros operacionais e documentos usados permanecem preservados. A confirmação e as permissões serão implementadas no backend.</p>
+<button class="btn btn-outline-secondary" type="button" disabled>Inativar ou cancelar · indisponível</button>
+</details>
+</section>
+<aside class="form-aside">
+<div class="eyebrow mb-3">Antes de continuar</div>
+<h2>Registro com contexto.</h2>
+<p>Contrato e local derivam do ItemOS. Não há localização geográfica obrigatória no MVP. Preservar o arquivo original; substituição cria outra foto. O relatório só seleciona fotos aprovadas de OS aprovadas.</p>
+<hr>
+<p>Identificadores, autoria, datas de auditoria e arquivos protegidos serão controlados pelo servidor, não digitados pela equipe.</p>
+</aside>
+</div>
+</main>
+<footer class="footer">
+<span>Spring · Ambiental e Paisagismo</span>
+<span>Protótipo acadêmico · dados fictícios · nada é salvo</span>
+</footer>
+</div>
+<nav class="bottom-nav" aria-label="Atalhos de campo">
+<a href="../campo.html">
+<span aria-hidden="true">⌂</span>Meu trabalho</a>
+<a href="../ordens-servico/form_inserir.html">
+<span aria-hidden="true">＋</span>Nova OS</a>
+<a href="../ordens-servico/visualizar.html">
+<span aria-hidden="true">＋</span>Serviço</a>
+<a href="../ordens-servico/listagem.html">
+<span aria-hidden="true">▤</span>Serviços</a>
+</nav>
+</body>
+</html>

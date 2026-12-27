@@ -1,0 +1,26 @@
+/* FUNDOS E MARCA
+   A foto é ilustrativa, gerada por IA: não retrata a equipe real da empresa.
+   Gradientes escuros protegem o contraste do texto. Os formulários ficam brancos.
+   Para trocar a fotografia, altere somente a URL abaixo. */
+:root{--wine:#81363e;--brand-green:#187440}
+/* Camadas: primeiro o gradiente semitransparente, depois a fotografia. */
+body{background-image:linear-gradient(135deg,#f5f7f3 50%,#e5eddf 85%,#ece0e3);background-attachment:fixed}
+.sidebar{background-image:linear-gradient(180deg,#173e30f5 50%,#173e30cc),url('paisagismo.webp');background-size:cover;background-position:70% center}
+.welcome{background-image:linear-gradient(90deg,#102e22f5 0%,#102e22cf 38%,#102e2233 100%),url('paisagismo.webp');background-size:cover;background-position:center 48%;min-height:235px;align-items:center;padding:32px}
+.welcome>div{max-width:520px}.welcome .btn{align-self:end}.welcome p{max-width:430px;color:#eef6e9}.welcome h2{max-width:400px;font-size:2rem}.welcome .eyebrow{color:#deefaa}
+/* Na área de campo e nos cadastros, o título cria uma faixa fotográfica compacta. */
+.pagehead{background:linear-gradient(90deg,#143a2aec,#143a2aab),url('paisagismo.webp') center 42%/cover;border-radius:14px;padding:28px;color:#fff;min-height:155px;border-bottom:4px solid var(--wine)}
+.pagehead .muted{color:#e0eadd}.pagehead .btn-primary{background:#d8ed8b;color:#183e2b;border-color:#d8ed8b}.pagehead .eyebrow{color:#d3e4ce}
+.workspace:has(.welcome) .pagehead{background:none;padding:0;border:none;min-height:0;color:var(--ink)}
+.workspace:has(.welcome) .pagehead .muted{color:var(--muted)}
+.workspace:has(.welcome) .pagehead .btn-primary{background:var(--green);color:white;border-color:var(--green)}
+/* O detalhe bordô vem da base da árvore na logo original, sem recolo­rização da marca. */
+.action-card .num{color:var(--wine)}.avatar{background:#f2e4e7;color:#74353e}
+.brand{padding:8px 20px}.brand img{height:74px}
+@media(max-width:767px){.pagehead{padding:22px;min-height:180px}.welcome{min-height:250px;padding:24px;background-position:60% center}.welcome h2{font-size:1.65rem;max-width:240px}.welcome p{max-width:270px}.welcome .btn{align-self:auto}.pagehead h1{font-size:1.9rem}}
+@media(prefers-reduced-motion:reduce){body{background-attachment:scroll}}
+/* O Bootstrap usa margens negativas nas grades. Dentro da tabela, zeramos
+   essas margens para não criar uma barra horizontal desnecessária. */
+.dt-container>.row{margin-left:0;margin-right:0}
+.mobile-logo{display:none}
+@media(max-width:767px){.mobile-logo{display:block}.mobile-logo img{width:116px;height:44px;object-fit:contain}.topbar .avatar{display:none}.topbar{align-items:center;gap:8px}}

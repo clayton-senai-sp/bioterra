@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/fragments :: head('Relatório para impressão')}"></head>
+<body class="report-print-page">
+<div class="print-toolbar">
+    <a class="btn btn-light" href="javascript:window.close()">← Voltar</a>
+    <p><strong>Relatório pronto.</strong> Na janela de impressão, escolha “Salvar como PDF” para gerar o arquivo.</p>
+    <button class="btn btn-primary" type="button" onclick="window.print()">Imprimir ou salvar PDF</button>
+</div>
+
+<main class="print-document">
+    <header class="print-cover">
+        <img th:src="@{/assets/logoso.png}" alt="Bioterra">
+        <div>
+            <span>Relatório operacional</span>
+            <h1>Serviços prestados</h1>
+            <p th:text="${#temporals.format(filtro.inicio, 'dd/MM/yyyy') + ' a ' + #temporals.format(filtro.fim, 'dd/MM/yyyy')}"></p>
+        </div>
+        <aside>
+            <small>Emitido em</small>
+            <strong th:text="${#temporals.format(resultado.geradoEm, 'dd/MM/yyyy HH:mm')}"></strong>
+            <small>Responsável pela emissão</small>
+            <strong th:text="${usuarioLogado.nome}"></strong>
+        </aside>
+    </header>
+
+    <section class="print-identification">
+        <div><small>Empreendimento</small><strong th:text="${empreendimentoSelecionado}"></strong></div>
+        <div><small>Contrato</small><strong th:text="${contratoSelecionado}"></strong></div>
+        <div><small>Situação</small><strong th:text="${filtro.situacao == null ? 'Todas as situações' : filtro.situacao.descricao}"></strong></div>
+    </section>
+
+    <section class="report-metrics print-metrics">
+        <div><strong th:text="${resultado.totalOrdens}">0</strong><span>ordens de serviço</span></div>
+        <div><strong th:text="${resultado.totalServicos}">0</strong><span>serviços registrados</span></div>
+        <div><strong th:text="${resultado.locaisAtendidos}">0</strong><span>locais atendidos</span></div>
+        <div><strong th:text="${resultado.fotosAprovadas + ' / ' + resultado.totalFotos}">0 / 0</strong><span>fotos aprovadas</span></div>
+    </section>
+
+    <section class="print-section">
+        <div class="report-section-heading"><span>01</span><div><h2>Serviços executados</h2><p>Detalhamento dos registros encontrados no período.</p></div></div>
+        <table class="print-table" th:unless="${resultado.vazio}">
+            <thead><tr><th>OS / Data</th><th>Empreendimento e contrato</th><th>Serviço e local</th><th>Quantidade</th><th>Operador</th><th>Situação</th></tr></thead>
+            <tbody>
+            <th:block th:each="linha : ${resultado.linhas}">
+                <tr class="report-service-row">
+                    <td><strong th:text="${'OS #' + linha.ordem.id}"></strong><small th:text="${#temporals.format(linha.ordem.dataExecucao, 'dd/MM/yyyy')}"></small></td>
+                    <td><strong th:text="${linha.ordem.contrato.empreendimento.nome}"></strong><small th:text="${linha.ordem.contrato.numero}"></small></td>
+                    <td th:if="${linha.temServico}"><strong th:text="${linha.item.atividade.nome}"></strong><small th:text="${linha.item.local.nome}"></small></td>
+                    <td th:unless="${linha.temServico}">Sem serviço</td>
+                    <td th:text="${linha.temServico && linha.item.quantidade != null ? linha.item.quantidade + ' ' + (linha.item.unidade ?: '') : '—'}"></td>
+                    <td th:text="${linha.ordem.operador.nome}"></td>
+                    <td th:text="${linha.ordem.situacao.descricao}"></td>
+                </tr>
+                <tr class="print-evidence-row" th:if="${linha.temServico}">
+                    <td colspan="6">
+                        <div class="print-inline-evidence-title"><strong>Evidências do serviço</strong><span th:text="${linha.totalFotos == 0 ? 'Nenhuma foto registrada' : linha.totalFotos + ' foto(s)'}"></span></div>
+                        <div class="print-inline-evidence" th:if="${linha.temFotos}">
+                            <figure th:each="foto : ${linha.fotos}">
+                                <img th:src="@{/fotos/{id}/arquivo(id=${foto.id})}" th:alt="${foto.legenda ?: 'Evidência do serviço'}">
+                                <figcaption><strong th:text="${foto.tipo.descricao}"></strong><span th:text="${foto.legenda ?: foto.situacao.descricao}"></span></figcaption>
+                            </figure>
+                        </div>
+                        <p class="report-no-evidence" th:unless="${linha.temFotos}">Este serviço ainda não possui fotografias de evidência.</p>
+                    </td>
+                </tr>
+            </th:block>
+            </tbody>
+        </table>
+        <p class="print-empty" th:if="${resultado.vazio}">Nenhum registro encontrado para os filtros informados.</p>
+    </section>
+
+    <footer class="print-signature">
+        <div><span>Responsável pela emissão</span><strong th:text="${usuarioLogado.nome}"></strong></div>
+        <p>Documento gerado pelo sistema Bioterra a partir dos registros operacionais e evidências cadastradas.</p>
+    </footer>
+</main>
+</body>
+</html>

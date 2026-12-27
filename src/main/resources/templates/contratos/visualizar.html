@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/fragments :: head('Consultar contrato')}"></head>
+<body>
+<a href="#conteudo" class="skip">Pular para o conteúdo</a>
+<aside th:replace="~{fragments/fragments :: sidebar(${activePage})}"></aside>
+<div class="workspace">
+    <header th:replace="~{fragments/fragments :: topbar('Consultar contrato', ${activePage})}"></header>
+    <main class="main reveal" id="conteudo">
+        <div class="pagehead"><div><div class="eyebrow muted">Bioterra / Cadastros</div><h1 class="mt-2 mb-0">Consultar contrato</h1></div><div><a class="btn btn-light" th:href="@{/contratos}">← Voltar</a> <a class="btn btn-primary" th:href="@{/contratos/{id}/editar(id=${contrato.id})}">Alterar</a></div></div>
+        <section class="panel">
+            <span class="eyebrow muted" th:text="${'Registro #' + contrato.id}"></span><h2 class="mt-2" th:text="${contrato.numero}"></h2><p th:text="${contrato.empreendimento.nome}"></p><span class="badge-soft" th:text="${contrato.situacao.descricao}"></span><hr>
+            <div class="row g-4"><div class="col-md-4"><strong>Início da vigência</strong><p th:text="${#temporals.format(contrato.inicio, 'dd/MM/yyyy')}"></p></div><div class="col-md-4"><strong>Fim da vigência</strong><p th:text="${contrato.fim == null ? 'Não definido' : #temporals.format(contrato.fim, 'dd/MM/yyyy')}"></p></div><div class="col-12"><strong>Serviços previstos</strong><p class="mt-2" style="white-space: pre-line" th:text="${contrato.servicosPrevistos}"></p></div></div>
+        </section>
+    </main>
+    <footer th:replace="~{fragments/fragments :: footer}"></footer>
+</div>
+<nav th:replace="~{fragments/fragments :: bottomNav}"></nav>
+</body>
+</html>

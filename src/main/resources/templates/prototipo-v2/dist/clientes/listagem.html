@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<!-- CONFIGURAÇÃO: charset suporta acentos; viewport adapta a página ao celular. -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Spring — protótipo acadêmico de gestão de serviços, evidências e paisagismo.">
+<title>Clientes | Spring</title>
+<link rel="icon" href="../assets/logoso.png">
+<link rel="stylesheet" href="../assets/vendor/bootstrap.min.css">
+<link rel="stylesheet" href="../assets/vendor/dataTables.bootstrap5.min.css">
+<link rel="stylesheet" href="../assets/theme.css">
+<link rel="stylesheet" href="../assets/backgrounds.css">
+</head>
+<body>
+<a href="#conteudo" class="skip">Pular para o conteúdo</a>
+<!-- MENU: este trecho repetido poderá virar um fragmento Thymeleaf (th:fragment). -->
+<aside class="sidebar">
+<nav aria-label="Menu principal">
+<a class="navitem " href="../index.html">
+<span class="navsymbol">⌂</span>Visão geral</a>
+<a class="navitem " href="../campo.html">
+<span class="navsymbol">☀</span>Meu trabalho</a>
+<div class="eyebrow">Operação</div>
+<a class="navitem " href="../ordens-servico/listagem.html">
+<span class="navsymbol" aria-hidden="true">▤</span>Ordens de serviço</a>
+<div class="eyebrow">Documentação</div>
+<a class="navitem " href="../relatorios/listagem.html">
+<span class="navsymbol" aria-hidden="true">▥</span>Relatório de serviços prestados</a>
+<div class="eyebrow">Cadastros</div>
+<a class="navitem " href="../empreendimentos/listagem.html">
+<span class="navsymbol" aria-hidden="true">▥</span>Empreendimentos</a>
+<a class="navitem " href="../contratos/listagem.html">
+<span class="navsymbol" aria-hidden="true">▤</span>Contratos</a>
+<a class="navitem " href="../locais/listagem.html">
+<span class="navsymbol" aria-hidden="true">⌖</span>Locais de trabalho</a>
+<a class="navitem " href="../atividades/listagem.html">
+<span class="navsymbol" aria-hidden="true">♧</span>Atividades</a>
+<div class="eyebrow">Pessoas e acesso</div>
+<a class="navitem " href="../usuarios/listagem.html">
+<span class="navsymbol" aria-hidden="true">♙</span>Usuários</a>
+</nav>
+<div class="sidefoot">Cuidar de cada detalhe.<br>
+<strong>Gunters Tech</strong> · SENAI</div>
+</aside>
+<div class="workspace">
+<header class="topbar">
+<details class="mobile-menu">
+<summary>☰ Menu</summary>
+<nav aria-label="Menu móvel">
+<a class="navitem " href="../index.html">
+<span class="navsymbol">⌂</span>Visão geral</a>
+<a class="navitem " href="../campo.html">
+<span class="navsymbol">☀</span>Meu trabalho</a>
+<div class="eyebrow">Operação</div>
+<a class="navitem " href="../ordens-servico/listagem.html">
+<span class="navsymbol" aria-hidden="true">▤</span>Ordens de serviço</a>
+<div class="eyebrow">Documentação</div>
+<a class="navitem " href="../relatorios/listagem.html">
+<span class="navsymbol" aria-hidden="true">▥</span>Relatório de serviços prestados</a>
+<div class="eyebrow">Cadastros</div>
+<a class="navitem " href="../empreendimentos/listagem.html">
+<span class="navsymbol" aria-hidden="true">▥</span>Empreendimentos</a>
+<a class="navitem " href="../contratos/listagem.html">
+<span class="navsymbol" aria-hidden="true">▤</span>Contratos</a>
+<a class="navitem " href="../locais/listagem.html">
+<span class="navsymbol" aria-hidden="true">⌖</span>Locais de trabalho</a>
+<a class="navitem " href="../atividades/listagem.html">
+<span class="navsymbol" aria-hidden="true">♧</span>Atividades</a>
+<div class="eyebrow">Pessoas e acesso</div>
+<a class="navitem " href="../usuarios/listagem.html">
+<span class="navsymbol" aria-hidden="true">♙</span>Usuários</a>
+</nav>
+</details>
+<a class="mobile-logo" href="../index.html">
+<img src="../assets/logoso.png" alt="Spring">
+</a>
+<p class="desktop-label">Gestão de serviços <span class="muted">/ Clientes</span>
+</p>
+<div class="account">
+<span class="badge-soft">Demonstração</span>
+<span class="avatar" aria-hidden="true">HA</span>
+<span class="role">Helena Alves<br>Gestora</span>
+</div>
+</header>
+<!-- CONTEÚDO: Bootstrap usa row e col para organizar a grade responsiva. -->
+<main class="main reveal" id="conteudo">
+<div class="pagehead">
+<div>
+<div class="eyebrow muted">Spring / Gestão de serviços</div>
+<h1 class="mt-2 mb-0">Clientes</h1>
+<p class="muted">Organize e consulte os registros. Dados demonstrativos.</p>
+</div>
+<a class="btn btn-primary" href="form_inserir.html">＋ Inserir registro</a>
+</div>
+<section class="panel">
+<div class="panel-head">
+<h2>Todos os registros</h2>
+<span class="badge-soft">Mais recentes primeiro</span>
+</div>
+<div class="table-wrap">
+<!-- LISTAGEM: cada tr é um registro; futuramente usar th:each. ID é a primeira coluna para order [[0, desc]]. -->
+<table class="table js-datatable">
+<caption class="visually-hidden">Clientes — ordenação inicial por ID decrescente</caption>
+<thead>
+<tr>
+<th scope="col">ID</th>
+<th scope="col">Cliente</th>
+<th scope="col">Referência</th>
+<th scope="col">Situação</th>
+<th scope="col">Ações</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>12</td>
+<td>Parque Horizonte</td>
+<td>Organização demonstrativa</td>
+<td>
+<span class="badge-soft ">Ativo</span>
+</td>
+<td>
+<a class="btn btn-light" href="form_alterar.html">Alterar</a>
+</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Centro Empresarial Ipê</td>
+<td>Organização demonstrativa</td>
+<td>
+<span class="badge-soft ">Ativo</span>
+</td>
+<td>
+<a class="btn btn-light" href="visualizar.html">Consultar</a>
+</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Jardins do Vale</td>
+<td>Organização demonstrativa</td>
+<td>
+<span class="badge-soft ">Ativo</span>
+</td>
+<td>
+<a class="btn btn-light" href="visualizar.html">Consultar</a>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<div class="callout">A listagem permite busca, paginação e ordenação. Neste protótipo, apenas o registro #12 possui formulário de alteração preenchido; os demais abrem a consulta demonstrativa. Nenhuma ação modifica registros.</div>
+</main>
+<footer class="footer">
+<span>Spring · Ambiental e Paisagismo</span>
+<span>Protótipo acadêmico · dados fictícios · nada é salvo</span>
+</footer>
+</div>
+<nav class="bottom-nav" aria-label="Atalhos de campo">
+<a href="../campo.html">
+<span aria-hidden="true">⌂</span>Meu trabalho</a>
+<a href="../ordens-servico/form_inserir.html">
+<span aria-hidden="true">＋</span>Nova OS</a>
+<a href="../ordens-servico/visualizar.html">
+<span aria-hidden="true">＋</span>Serviço</a>
+<a href="../ordens-servico/listagem.html">
+<span aria-hidden="true">▤</span>Serviços</a>
+</nav>
+<!-- Dependência local: não precisa de CDN nem de internet para abrir o template. -->
+<script src="../assets/vendor/jquery.min.js">
+</script>
+<script src="../assets/vendor/dataTables.min.js">
+</script>
+<script src="../assets/vendor/dataTables.bootstrap5.min.js">
+</script>
+<script src="../assets/tables.js">
+</script>
+</body>
+</html>

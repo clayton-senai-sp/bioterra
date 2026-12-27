@@ -1,0 +1,356 @@
+
+<!doctype html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments/fragments :: head('Visão geral')}"></head>
+
+<body>
+
+<a href="#conteudo" class="skip">Pular para o conteúdo</a>
+
+<aside th:replace="~{fragments/fragments :: sidebar(${activePage})}"></aside>
+
+<div class="workspace">
+
+    <header th:replace="~{fragments/fragments :: topbar('Visão geral', ${activePage})}"></header>
+
+    <main class="main reveal dashboard" id="conteudo">
+
+        <!-- Cabeçalho do painel -->
+        <section class="dashboard-hero">
+            <div>
+                <div class="eyebrow"
+                     th:text="${ehOperador ? 'Meu trabalho de campo' : 'Painel de gestão'}">
+                </div>
+
+                <h1 th:text="${'Olá, ' + usuarioLogado.primeiroNome + '.'}">
+                    Olá.
+                </h1>
+
+                <p th:text="${dataExtenso}"></p>
+
+                <p class="dashboard-hero-copy"
+                   th:text="${ehOperador ? 'Acompanhe suas ordens e registre as evidências do serviço.' : 'Acompanhe a operação, as evidências e as ordens que precisam de atenção.'}">
+                </p>
+            </div>
+
+            <div class="dashboard-hero-actions">
+                <a class="btn dashboard-primary-action"
+                   th:href="@{/ordens-servico}">
+                    Ver ordens de serviço →
+                </a>
+
+                <a class="btn dashboard-secondary-action"
+                   th:if="${ehGestao}"
+                   th:href="@{/ordens-servico/novo}">
+                    ＋ Abrir nova OS
+                </a>
+            </div>
+        </section>
+
+        <!-- Indicadores -->
+        <section class="dashboard-stats" aria-label="Resumo da operação">
+
+            <a class="dashboard-stat" th:href="@{/ordens-servico}">
+                <span class="dashboard-stat-icon">↗</span>
+                <strong th:text="${ordensAbertas}">0</strong>
+                <div>
+                    <b>Em andamento</b>
+                    <small>Abertas</small>
+                </div>
+            </a>
+
+            <a class="dashboard-stat" th:href="@{/ordens-servico}">
+                <span class="dashboard-stat-icon review">✓</span>
+                <strong th:text="${aguardandoRevisao}">0</strong>
+                <div>
+                    <b>Aguardando revisão</b>
+                    <small>Finalizadas</small>
+                </div>
+            </a>
+
+            <a class="dashboard-stat" th:href="@{/fotos}">
+                <span class="dashboard-stat-icon photo">▧</span>
+                <strong th:text="${fotosPendentes}">0</strong>
+                <div>
+                    <b>Fotos pendentes</b>
+                    <small>Conferir</small>
+                </div>
+            </a>
+
+            <a class="dashboard-stat" th:href="@{/ordens-servico}">
+                <span class="dashboard-stat-icon approved">●</span>
+                <strong th:text="${aprovadasNoMes}">0</strong>
+                <div>
+                    <b>Ordens concluídas</b>
+                    <small>Serviços</small>
+                </div>
+            </a>
+
+        </section>
+
+        <!-- Movimentações e prioridades -->
+        <div class="dashboard-grid">
+
+            <!-- Ordens recentes -->
+            <section class="panel dashboard-orders">
+
+                <div class="panel-head">
+                    <div>
+                        <span class="eyebrow muted">Últimas movimentações</span>
+                        <h2 class="mt-2">Ordens recentes</h2>
+                    </div>
+
+                    <a class="dashboard-text-link"
+                       th:href="@{/ordens-servico}">
+                        Ver todas →
+                    </a>
+                </div>
+
+                <div class="dashboard-order-list"
+                     th:unless="${#lists.isEmpty(ordensRecentes)}">
+
+                    <a class="dashboard-order"
+                       th:each="ordem : ${ordensRecentes}"
+                       th:href="@{/ordens-servico/{id}(id=${ordem.id})}">
+
+                        <span class="dashboard-order-id"
+                              th:text="${'#' + ordem.id}">
+                            #0
+                        </span>
+
+                        <span class="dashboard-order-main">
+                            <strong th:text="${ordem.contrato.empreendimento.nome}"></strong>
+
+                            <small th:text="${ordem.contrato.numero + ' · ' + #temporals.format(ordem.dataExecucao, 'dd/MM/yyyy')}"></small>
+                        </span>
+
+                        <span class="dashboard-order-person"
+                              th:text="${ordem.operador.nome}">
+                        </span>
+
+                        <!-- Situação com cores -->
+                        <span class="badge-soft"
+                              th:classappend="${ordem.situacao.name() == 'ABERTA'} ? ' status-desenvolvimento' :
+                                  (${ordem.situacao.name() == 'FINALIZADA'} ? ' status-aprovacao' :
+                                  (${ordem.situacao.name() == 'CANCELADA'} ? ' status-cancelada' : ''))"
+                              th:text="${ordem.situacao.descricao}">
+                        </span>
+
+                        <span class="dashboard-order-arrow"
+                              aria-hidden="true">
+                            ›
+                        </span>
+
+                    </a>
+
+                </div>
+
+                <div class="dashboard-empty"
+                     th:if="${#lists.isEmpty(ordensRecentes)}">
+
+                    <span>▤</span>
+                    <strong>Nenhuma ordem cadastrada</strong>
+
+                    <p>
+                        Abra a primeira ordem para começar a acompanhar os serviços.
+                    </p>
+
+                </div>
+
+            </section>
+
+            <!-- Ordens para revisar - Gestão -->
+            <section class="panel dashboard-attention"
+                     th:if="${ehGestao}">
+
+                <div class="panel-head">
+                    <div>
+                        <span class="eyebrow muted">Prioridade</span>
+                        <h2 class="mt-2">Para revisar</h2>
+                    </div>
+
+                    <span class="dashboard-count"
+                          th:text="${aguardandoRevisao}">
+                        0
+                    </span>
+                </div>
+
+                <div th:unless="${#lists.isEmpty(ordensParaRevisar)}">
+
+                    <a class="dashboard-review-item"
+                       th:each="ordem : ${ordensParaRevisar}"
+                       th:href="@{/ordens-servico/{id}(id=${ordem.id})}">
+
+                        <span>
+                            <strong th:text="${'OS #' + ordem.id}"></strong>
+
+                            <small th:text="${ordem.contrato.empreendimento.nome}"></small>
+                        </span>
+
+                        <b>Revisar →</b>
+
+                    </a>
+
+                </div>
+
+                <div class="dashboard-empty compact"
+                     th:if="${#lists.isEmpty(ordensParaRevisar)}">
+
+                    <span>✓</span>
+                    <strong>Tudo revisado</strong>
+
+                    <p>Não há ordens aguardando análise.</p>
+
+                </div>
+
+            </section>
+
+            <!-- Próximos passos - Operador -->
+            <section class="panel dashboard-attention"
+                     th:if="${ehOperador}">
+
+                <div class="panel-head">
+                    <div>
+                        <span class="eyebrow muted">Próximos passos</span>
+                        <h2 class="mt-2">Em andamento</h2>
+                    </div>
+
+                    <span class="dashboard-count"
+                          th:text="${ordensAbertas}">
+                        0
+                    </span>
+                </div>
+
+                <div th:unless="${#lists.isEmpty(ordensEmAndamento)}">
+
+                    <a class="dashboard-review-item"
+                       th:each="ordem : ${ordensEmAndamento}"
+                       th:href="@{/ordens-servico/{id}(id=${ordem.id})}">
+
+                        <span>
+                            <strong th:text="${'OS #' + ordem.id}"></strong>
+
+                            <small th:text="${ordem.contrato.empreendimento.nome}"></small>
+                        </span>
+
+                        <b>Continuar →</b>
+
+                    </a>
+
+                </div>
+
+                <div class="dashboard-empty compact"
+                     th:if="${#lists.isEmpty(ordensEmAndamento)}">
+
+                    <span>✓</span>
+                    <strong>Nada pendente</strong>
+
+                    <p>Não há ordens abertas para seus contratos.</p>
+
+                </div>
+
+            </section>
+
+        </div>
+
+        <!-- Acesso rápido -->
+        <section class="dashboard-management"
+                 th:if="${ehGestao}">
+
+            <div class="dashboard-section-head">
+                <div>
+                    <span class="eyebrow muted">Acesso rápido</span>
+                    <h2>Cadastros e operação</h2>
+                </div>
+
+                <p>Atualize as informações mais usadas no dia a dia.</p>
+            </div>
+
+            <div class="dashboard-shortcuts">
+
+                <!-- Contratos -->
+                <a th:href="@{/contratos}"
+                   title="Acesse e gerencie os contratos cadastrados no sistema.">
+
+                    <span>▤</span>
+
+                    <div>
+                        <strong>Contratos</strong>
+                        <small th:text="${contratosAtivos + ' ativo(s)'}"></small>
+                    </div>
+
+                    <b>→</b>
+                </a>
+
+                <!-- Empreendimentos -->
+                <a th:href="@{/empreendimentos}"
+                   title="Cadastre e consulte os empreendimentos vinculados aos contratos.">
+
+                    <span>⌂</span>
+
+                    <div>
+                        <strong>Empreendimentos</strong>
+                        <small th:text="${empreendimentosAtivos + ' ativo(s)'}"></small>
+                    </div>
+
+                    <b>→</b>
+                </a>
+
+                <!-- Locais de trabalho -->
+                <a th:href="@{/locais}"
+                   title="Organize e consulte os locais e as áreas de trabalho atendidas.">
+
+                    <span>⌖</span>
+
+                    <div>
+                        <strong>Locais de trabalho</strong>
+                        <small>Organizar áreas atendidas</small>
+                    </div>
+
+                    <b>→</b>
+                </a>
+
+                <!-- Atividades -->
+                <a th:href="@{/atividades}"
+                   title="Consulte e gerencie as atividades e os serviços disponíveis.">
+
+                    <span>♧</span>
+
+                    <div>
+                        <strong>Atividades</strong>
+                        <small>Serviços disponíveis</small>
+                    </div>
+
+                    <b>→</b>
+                </a>
+
+                <!-- Usuários -->
+                <a th:if="${ehAdministrador}"
+                   th:href="@{/usuarios}"
+                   title="Cadastre, consulte e gerencie os usuários e seus acessos ao sistema.">
+
+                    <span>♙</span>
+
+                    <div>
+                        <strong>Usuários</strong>
+                        <small th:text="${usuariosAtivos + ' ativo(s)'}"></small>
+                    </div>
+
+                    <b>→</b>
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer th:replace="~{fragments/fragments :: footer}"></footer>
+
+</div>
+
+<nav th:replace="~{fragments/fragments :: bottomNav}"></nav>
+
+</body>
+</html>

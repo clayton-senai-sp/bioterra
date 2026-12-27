@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/fragments :: head(${titulo})}"></head>
+<body>
+<a href="#conteudo" class="skip">Pular para o conteúdo</a>
+<aside th:replace="~{fragments/fragments :: sidebar(${activePage})}"></aside>
+<div class="workspace">
+    <header th:replace="~{fragments/fragments :: topbar(${titulo}, ${activePage})}"></header>
+    <main class="main reveal" id="conteudo">
+        <div class="pagehead"><div><div class="eyebrow muted">Bioterra / Pessoas e acesso</div><h1 class="mt-2 mb-0" th:text="${titulo}"></h1><p class="muted">O asterisco indica informação obrigatória.</p></div><a class="btn btn-light" th:href="@{/usuarios}">← Voltar à listagem</a></div>
+        <div class="form-layout">
+            <section class="panel">
+                <h2 class="mb-4" th:text="${usuario.id == null ? 'Dados do novo registro' : 'Dados do registro #' + usuario.id}"></h2>
+                <form th:object="${usuario}" th:action="${usuario.id == null} ? @{/usuarios} : @{/usuarios/{id}(id=${usuario.id})}" method="post" autocomplete="off">
+                    <div class="row g-4">
+                        <div class="col-md-6"><label class="form-label" for="nome">Nome <span class="required">*</span></label><input class="form-control" th:errorclass="is-invalid" id="nome" type="text" th:field="*{nome}" maxlength="120" required autofocus><div class="invalid-feedback" th:errors="*{nome}"></div></div>
+                        <div class="col-md-6"><label class="form-label" for="login">Login <span class="required">*</span></label><input class="form-control" th:errorclass="is-invalid" id="login" type="text" th:field="*{login}" maxlength="100" autocomplete="username" required><div class="invalid-feedback" th:errors="*{login}"></div><div class="form-text">Identificação única de acesso.</div></div>
+                        <div class="col-md-6"><label class="form-label" for="perfil">Perfil <span class="required">*</span></label><select class="form-select" th:errorclass="is-invalid" id="perfil" th:field="*{perfil}" required><option th:each="item : ${perfis}" th:value="${item}" th:text="${item.descricao}"></option></select><div class="invalid-feedback" th:errors="*{perfil}"></div></div>
+                        <div class="col-md-6"><label class="form-label" for="ativo">Situação</label><select class="form-select" id="ativo" th:field="*{ativo}"><option value="true">Ativo</option><option value="false">Inativo</option></select></div>
+                        <div class="col-12"><label class="form-label" for="senha">Senha de acesso <span class="required" th:if="${usuario.id == null}">*</span></label><input class="form-control" th:errorclass="is-invalid" id="senha" type="password" th:field="*{senha}" maxlength="128" minlength="8" autocomplete="new-password" th:required="${usuario.id == null}"><div class="invalid-feedback" th:errors="*{senha}"></div><div class="form-text" th:text="${usuario.id == null ? 'Use pelo menos 8 caracteres. A senha será armazenada somente como hash.' : 'Deixe em branco para manter a senha atual.'}"></div></div>
+                        <div class="col-12">
+                            <fieldset><legend class="fs-6 fw-bold">Contratos autorizados</legend>
+                                <p class="muted" th:if="${#lists.isEmpty(contratos)}">Nenhum contrato ativo disponível.</p>
+                                <div class="form-check" th:each="contrato : ${contratos}">
+                                    <input class="form-check-input" type="checkbox" th:field="*{contratoIds}" th:value="${contrato.id}" th:id="${'contrato-' + contrato.id}">
+                                    <label class="form-check-label" th:for="${'contrato-' + contrato.id}" th:text="${contrato.numero + ' · ' + contrato.empreendimento.nome}"></label>
+                                </div>
+                            </fieldset>
+                        </div>
+                    </div>
+                    <div class="form-actions"><button class="btn btn-primary" type="submit">Salvar registro</button><a class="btn btn-light" th:href="@{/usuarios}">Cancelar</a></div>
+                </form>
+            </section>
+            <aside class="form-aside"><div class="eyebrow mb-3">Segurança e acesso</div><h2>Um perfil por usuário.</h2><p>Operador, Gestora ou Administrador determinam o tipo geral de acesso. Os contratos limitam quais dados o usuário poderá consultar e operar.</p><hr><p>A senha recebe salt aleatório e hash PBKDF2; o texto digitado não é armazenado.</p></aside>
+        </div>
+    </main>
+    <footer th:replace="~{fragments/fragments :: footer}"></footer>
+</div>
+<nav th:replace="~{fragments/fragments :: bottomNav}"></nav>
+</body>
+</html>

@@ -1,0 +1,122 @@
+
+<!doctype html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments/fragments :: head('Usuários')}"></head>
+
+<body>
+
+<a href="#conteudo" class="skip">Pular para o conteúdo</a>
+
+<aside th:replace="~{fragments/fragments :: sidebar(${activePage})}"></aside>
+
+<div class="workspace">
+
+    <header th:replace="~{fragments/fragments :: topbar('Usuários', ${activePage})}"></header>
+
+    <main class="main reveal" id="conteudo">
+
+        <div class="pagehead">
+            <div>
+                <div class="eyebrow muted">Bioterra / Pessoas e acesso</div>
+                <h1 class="mt-2 mb-0">Usuários</h1>
+                <p class="muted">Gerencie os acessos e contratos autorizados.</p>
+            </div>
+
+            <a class="btn btn-primary" th:href="@{/usuarios/novo}">
+                ＋ Inserir usuário
+            </a>
+        </div>
+
+        <div class="callout"
+             th:if="${mensagem}"
+             th:text="${mensagem}">
+        </div>
+
+        <section class="panel">
+
+            <div class="panel-head">
+                <h2>Todos os registros</h2>
+
+                <span class="badge-soft"
+                      th:text="${#lists.size(usuarios) + ' registro(s)'}">
+                </span>
+            </div>
+
+            <div class="table-wrap">
+
+                <table class="table js-datatable">
+
+                    <caption class="visually-hidden">
+                        Usuários cadastrados
+                    </caption>
+
+                    <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Usuário</th>
+                        <th>Login</th>
+                        <th>Perfil</th>
+                        <th>Contratos</th>
+                        <th>Situação</th>
+                        <th>Ações</th>
+                    </tr>
+                    </thead>
+
+                    <tbody>
+
+                    <tr th:each="usuario : ${usuarios}">
+
+                        <td th:text="${usuario.id}"></td>
+
+                        <td th:text="${usuario.nome}"></td>
+
+                        <td th:text="${usuario.login}"></td>
+
+                        <td th:text="${usuario.perfil.descricao}"></td>
+
+                        <td th:text="${#sets.size(usuario.contratosAutorizados)}"></td>
+
+                        <!-- Situação com cores condicionais -->
+                        <td>
+                                <span
+                                        class="badge-soft"
+                                        th:classappend="${usuario.ativo} ? ' badge-ativo' : ' badge-inativo'"
+                                        th:text="${usuario.ativo ? 'Ativo' : 'Inativo'}">
+                                </span>
+                        </td>
+
+                        <td>
+                            <a class="btn btn-light"
+                               th:href="@{/usuarios/{id}(id=${usuario.id})}">
+                                Consultar
+                            </a>
+
+                            <a class="btn btn-light"
+                               th:href="@{/usuarios/{id}/editar(id=${usuario.id})}">
+                                Alterar
+                            </a>
+                        </td>
+
+                    </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer th:replace="~{fragments/fragments :: footer}"></footer>
+
+</div>
+
+<nav th:replace="~{fragments/fragments :: bottomNav}"></nav>
+
+<th:block th:replace="~{fragments/fragments :: tableScripts}"/>
+
+</body>
+</html>

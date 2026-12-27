@@ -1,0 +1,134 @@
+```html
+<!doctype html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments/fragments :: head('Ordens de serviço')}"></head>
+
+<body>
+
+<a href="#conteudo" class="skip">Pular para o conteúdo</a>
+
+<aside th:replace="~{fragments/fragments :: sidebar(${activePage})}"></aside>
+
+<div class="workspace">
+
+    <header th:replace="~{fragments/fragments :: topbar('Ordens de serviço', ${activePage})}"></header>
+
+    <main class="main reveal" id="conteudo">
+
+        <div class="pagehead">
+            <div>
+                <div class="eyebrow muted">Bioterra / Gestão de serviços</div>
+                <h1 class="mt-2 mb-0">Ordens de serviço</h1>
+                <p class="muted">
+                    Abra uma ordem para registrar a execução dos serviços contratados.
+                </p>
+            </div>
+
+            <a class="btn btn-primary"
+               th:href="@{/ordens-servico/novo}">
+                ＋ Inserir ordem
+            </a>
+        </div>
+
+        <!-- Mensagem de sucesso -->
+        <div class="callout"
+             th:if="${mensagem}"
+             th:text="${mensagem}">
+        </div>
+
+        <section class="panel">
+
+            <div class="panel-head">
+                <h2>Todos os registros</h2>
+
+                <span class="badge-soft"
+                      th:text="${#lists.size(ordens) + ' registro(s)'}">
+                    </span>
+            </div>
+
+            <div class="table-wrap">
+
+                <table class="table js-datatable">
+
+                    <caption class="visually-hidden">
+                        Ordens de serviço cadastradas
+                    </caption>
+
+                    <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Contrato</th>
+                        <th>Empreendimento</th>
+                        <th>Data do serviço</th>
+                        <th>Operador</th>
+                        <th>Situação</th>
+                        <th>Ações</th>
+                    </tr>
+                    </thead>
+
+                    <tbody>
+                    <tr th:each="ordem : ${ordens}">
+
+                        <td th:text="${ordem.id}"></td>
+
+                        <td th:text="${ordem.contrato.numero}"></td>
+
+                        <td th:text="${ordem.contrato.empreendimento.nome}"></td>
+
+                        <td th:text="${#temporals.format(ordem.dataExecucao, 'dd/MM/yyyy')}"></td>
+
+                        <td th:text="${ordem.operador.nome}"></td>
+
+                        <!-- Situação com cores específicas -->
+                        <td>
+                                   <span class="badge-soft"
+                                         th:classappend="${ordem.situacao.name() == 'ABERTA'} ? ' status-desenvolvimento' :
+          (${ordem.situacao.name() == 'FINALIZADA'} ? ' status-aprovacao' :
+          (${ordem.situacao.name() == 'CANCELADA'} ? ' status-cancelada' :
+          (${ordem.situacao.name() == 'DEVOLVIDA'} ? ' status-devolvida' : '')))"
+                                         th:text="${ordem.situacao.descricao}">
+</span>
+                        </td>
+
+                        <!-- Ações -->
+                        <td>
+                            <a class="btn btn-light"
+                               th:href="@{/ordens-servico/{id}(id=${ordem.id})}">
+                                Consultar
+                            </a>
+
+                            <a class="btn btn-light btn-alterar"
+                               th:if="${ordem.editavel}"
+                               th:href="@{/ordens-servico/{id}/editar(id=${ordem.id})}">
+                                Alterar
+                            </a>
+                        </td>
+
+                    </tr>
+                    </tbody>
+
+                </table>
+
+            </div>
+        </section>
+
+        <!-- Mensagem quando não existem ordens -->
+        <div class="callout"
+             th:if="${#lists.isEmpty(ordens)}">
+            Ainda não há ordens de serviço. Use “Inserir ordem” para abrir a primeira.
+        </div>
+
+    </main>
+
+    <footer th:replace="~{fragments/fragments :: footer}"></footer>
+
+</div>
+
+<nav th:replace="~{fragments/fragments :: bottomNav}"></nav>
+
+<th:block th:replace="~{fragments/fragments :: tableScripts}"/>
+
+</body>
+</html>
+```

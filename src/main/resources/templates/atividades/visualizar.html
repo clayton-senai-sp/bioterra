@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/fragments :: head('Consultar atividade')}"></head>
+<body>
+<a href="#conteudo" class="skip">Pular para o conteúdo</a>
+<aside th:replace="~{fragments/fragments :: sidebar(${activePage})}"></aside>
+<div class="workspace">
+    <header th:replace="~{fragments/fragments :: topbar('Consultar atividade', ${activePage})}"></header>
+    <main class="main reveal" id="conteudo">
+        <div class="pagehead"><div><div class="eyebrow muted">Bioterra / Catálogo</div><h1 class="mt-2 mb-0">Consultar atividade</h1></div><div><a class="btn btn-light" th:href="@{/atividades}">← Voltar</a> <a class="btn btn-primary" th:href="@{/atividades/{id}/editar(id=${atividade.id})}">Alterar</a></div></div>
+        <section class="panel">
+            <span class="eyebrow muted" th:text="${'Registro #' + atividade.id}"></span><h2 class="mt-2" th:text="${atividade.nome}"></h2><p th:text="${atividade.categoria}"></p><span class="badge-soft" th:text="${atividade.ativo ? 'Ativa' : 'Inativa'}"></span><hr>
+            <div class="row g-4"><div class="col-md-4"><strong>Unidade padrão</strong><p th:text="${#strings.isEmpty(atividade.unidadePadrao) ? 'Não informada' : atividade.unidadePadrao}"></p></div><div class="col-12"><strong>Descrição sugerida</strong><p class="mt-2" style="white-space: pre-line" th:text="${atividade.descricaoPadrao}"></p></div></div>
+        </section>
+    </main>
+    <footer th:replace="~{fragments/fragments :: footer}"></footer>
+</div>
+<nav th:replace="~{fragments/fragments :: bottomNav}"></nav>
+</body>
+</html>

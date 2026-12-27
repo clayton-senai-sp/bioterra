@@ -1,0 +1,122 @@
+```html
+<!doctype html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments/fragments :: head('Atividades')}"></head>
+
+<body>
+
+<a href="#conteudo" class="skip">Pular para o conteúdo</a>
+
+<aside th:replace="~{fragments/fragments :: sidebar(${activePage})}"></aside>
+
+<div class="workspace">
+
+    <header th:replace="~{fragments/fragments :: topbar('Atividades', ${activePage})}"></header>
+
+    <main class="main reveal" id="conteudo">
+
+        <div class="pagehead">
+            <div>
+                <div class="eyebrow muted">Bioterra / Catálogo</div>
+                <h1 class="mt-2 mb-0">Atividades</h1>
+                <p class="muted">
+                    Organize os tipos de serviço disponíveis nas ordens.
+                </p>
+            </div>
+
+            <a class="btn btn-primary" th:href="@{/atividades/novo}">
+                ＋ Inserir atividade
+            </a>
+        </div>
+
+        <div class="callout"
+             th:if="${mensagem}"
+             th:text="${mensagem}">
+        </div>
+
+        <section class="panel">
+
+            <div class="panel-head">
+                <h2>Todos os registros</h2>
+
+                <span class="badge-soft"
+                      th:text="${#lists.size(atividades) + ' registro(s)'}">
+</span>
+            </div>
+
+            <div class="table-wrap">
+
+                <table class="table js-datatable">
+
+                    <caption class="visually-hidden">
+                        Atividades cadastradas
+                    </caption>
+
+                    <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Atividade</th>
+                        <th>Categoria</th>
+                        <th>Unidade padrão</th>
+                        <th>Situação</th>
+                        <th>Ações</th>
+                    </tr>
+                    </thead>
+
+                    <tbody>
+
+                    <tr th:each="atividade : ${atividades}">
+
+                        <td th:text="${atividade.id}"></td>
+
+                        <td th:text="${atividade.nome}"></td>
+
+                        <td th:text="${atividade.categoria}"></td>
+
+                        <td th:text="${#strings.isEmpty(atividade.unidadePadrao) ? '—' : atividade.unidadePadrao}"></td>
+
+                        <!-- Situação da atividade -->
+                        <td>
+                                <span class="badge-soft"
+                                      th:classappend="${atividade.ativo} ? ' badge-ativo' : ' badge-inativo'"
+                                      th:text="${atividade.ativo ? 'Ativa' : 'Inativa'}">
+                                </span>
+                        </td>
+
+                        <!-- Ações -->
+                        <td>
+                            <a class="btn btn-light"
+                               th:href="@{/atividades/{id}(id=${atividade.id})}">
+                                Consultar
+                            </a>
+
+                            <a class="btn btn-light"
+                               th:href="@{/atividades/{id}/editar(id=${atividade.id})}">
+                                Alterar
+                            </a>
+                        </td>
+
+                    </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer th:replace="~{fragments/fragments :: footer}"></footer>
+
+</div>
+
+<nav th:replace="~{fragments/fragments :: bottomNav}"></nav>
+
+<th:block th:replace="~{fragments/fragments :: tableScripts}"/>
+
+</body>
+</html>
+```
